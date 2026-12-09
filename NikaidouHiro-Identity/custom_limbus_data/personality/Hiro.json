@@ -17,8 +17,8 @@
       "panicType": 9999,
       "panicSkillOnErosion": 1000104,
       "defenseSkillIDList": [
-        9750104,
-        9750114
+        10497004,
+        10497014
       ],
       "slotWeightConditionList": [
         "Default1"
@@ -95,47 +95,47 @@
       },
       "attributeList": [
         {
-          "skillId": 9750101,
+          "skillId": 10497001,
           "number": 3
         },
         {
-          "skillId": 9750102,
+          "skillId": 10497002,
           "number": 2
         },
         {
-          "skillId": 9750103,
+          "skillId": 10497003,
           "number": 1
         },
         {
-          "skillId": 9750111,
+          "skillId": 10497011,
           "number": 0
         },
         {
-          "skillId": 9750112,
+          "skillId": 10497012,
           "number": 0
         },
         {
-          "skillId": 9750113,
+          "skillId": 10497013,
           "number": 0
         },
         {
-          "skillId": 9750131,
+          "skillId": 10497031,
           "number": 0
         },
         {
-          "skillId": 9750132,
+          "skillId": 10497032,
           "number": 0
         },
         {
-          "skillId": 9750133,
+          "skillId": 10497033,
           "number": 0
         },
         {
-          "skillId": 9750121,
+          "skillId": 10497021,
           "number": 0
         },
         {
-          "skillId": 9750122,
+          "skillId": 10497022,
           "number": 0
         }
       ]

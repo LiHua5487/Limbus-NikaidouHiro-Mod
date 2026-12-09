@@ -3,7 +3,7 @@
     "a": 0,
     "id": "97501001",
     "name": "大魔女的诅咒",
-    "desc": "满足以下任一条件时，获得[WitchFactor]：\n- 命中时，获得3层\n- 击杀时，获得5层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- [Rewind]或[RewindWitch]因触发致命伤害保护而减少层数时，每减少1层，获得20层\n\n回合开始时，满足以下任一条件时，获得[Wichization-NikaidouHiro]（每场战斗最多1次）：\n- 理智值不高于-20点\n- [WitchFactor]达到50层\n\n自身首次获得[Wichization-NikaidouHiro]时：\n- 若理智值高于-20点，则将理智值设为-20点（不会因本效果获得[WitchFactor]）\n- 清除所有混乱阈值\n- 将自身的[Rewind]转化为[RewindWitch]\n- 获得[RitualSword]\n\n处于[Wichization-NikaidouHiro]状态时，使用减算硬币技能作为基础技能；否则使用加算硬币技能作为基础技能",
+    "desc": "满足以下任一条件时，获得[WitchFactor]：\n- 命中时，获得3层\n- 击杀时，获得10层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- [Rewind]或[RewindWitch]因触发致命伤害保护而减少层数时，每减少1层，获得20层\n\n回合开始时，满足以下任一条件时，获得[Wichization-NikaidouHiro]（每场战斗最多1次）：\n- 理智值不高于-20点\n- [WitchFactor]达到50层\n\n自身首次获得[Wichization-NikaidouHiro]时：\n- 若理智值高于-20点，则将理智值设为-20点（不会因本效果获得[WitchFactor]）\n- 清除所有混乱阈值\n- 将自身的[Rewind]转化为[RewindWitch]\n- 获得[RitualSword]\n\n处于[Wichization-NikaidouHiro]状态时，使用减算硬币技能作为基础技能；否则使用加算硬币技能作为基础技能",
     "summary": ""
   },
   "97501002": {
@@ -29,13 +29,6 @@
     "desc": "[Repose]层数由当前统计与累积获得两部分相加，最多13层\n当前统计会随场上情况变化而增减：\n- 场上每有1名处于[Wichization-NikaidouHiro]状态的友方单位，计1层\n- 场上每有1名敌方单位，计1层\n以下效果会累积获得[Repose]：\n- 回合开始时，每有1名处于侵蚀状态的友方单位，获得1层\n- 任意友方单位每次使用E.G.O侵蚀技能时，获得1层\n\n回合开始时，若[Repose]达到13层，且自身不处于侵蚀状态：\n- 将自身的1个基础技能转化为“魔女安息仪式”（优先转化仪表盘最左侧行动槽下方一行的技能）\n- 获得该技能的本回合内，将战斗BGM改为《gDie Divil JIO》\n\n处于[Wichization-NikaidouHiro]状态，且回合开始时理智值不高于-35点：\n- 将自身的1个基础技能转化为“这只是为了让你们得到解脱”（优先转化仪表盘最左侧行动槽下方一行的技能）\n- 若自身处于侵蚀状态，则改为下回合获得该技能\n- 获得该技能的本回合内，将战斗BGM改为《愛の残滓》",
     "summary": "",
     "flavor": "无论最终是怎样的结局，我都要维持正确。"
-  },
-  "97501007": {
-    "a": 0,
-    "id": "97501007",
-    "name": "安息E.G.O监视",
-    "desc": "",
-    "summary": ""
   },
   "97501005": {
     "a": 0,

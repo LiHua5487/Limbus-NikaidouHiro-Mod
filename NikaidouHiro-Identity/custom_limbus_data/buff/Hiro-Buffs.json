@@ -19,6 +19,24 @@
       "canBeDuplicated": false
     },
     {
+      "id": "Rebuttal",
+      "iconId": "Rebuttal",
+      "buffClass": "NonvolatileBuff",
+      "buffType": "Negative",
+      "maxStack": 5,
+      "canBeDespelled": true,
+      "list": [
+        {
+          "ability": "LoseStackOnRoundEnd",
+          "value": 1
+        }
+      ],
+      "categoryKeywordList": [],
+      "canBeDuplicated": false,
+      "destroyableOnRetreat": true,
+      "destroyableOnDie": true
+    },
+    {
       "id": "Wichization-NikaidouHiro",
       "iconId": "Wichization-NikaidouHiro",
       "buffClass": "NonvolatileBuff",
@@ -39,24 +57,6 @@
       ],
       "categoryKeywordList": [],
       "canBeDuplicated": false
-    },
-    {
-      "id": "Rebuttal",
-      "iconId": "Rebuttal",
-      "buffClass": "NonvolatileBuff",
-      "buffType": "Negative",
-      "maxStack": 5,
-      "canBeDespelled": true,
-      "list": [
-        {
-          "ability": "LoseStackOnRoundEnd",
-          "value": 1
-        }
-      ],
-      "categoryKeywordList": [],
-      "canBeDuplicated": false,
-      "destroyableOnRetreat": true,
-      "destroyableOnDie": true
     },
     {
       "id": "Rewind",

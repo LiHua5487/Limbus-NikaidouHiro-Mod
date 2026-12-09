@@ -1,7 +1,7 @@
 {
-  "9750101": {
+  "10497001": {
     "a": 0,
-    "id": "9750101",
+    "id": "10497001",
     "levelList": [
       {
         "level": 1,
@@ -10,15 +10,29 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2层[Laceration]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2层[Combustion]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2层[Laceration]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2层[Combustion]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750102": {
+  "10497002": {
     "a": 0,
-    "id": "9750102",
+    "id": "10497002",
     "levelList": [
       {
         "level": 1,
@@ -27,16 +41,37 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度\n[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加1级[Laceration]强度与1级[Combustion]强度\n[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750103": {
+  "10497003": {
     "a": 0,
-    "id": "9750103",
+    "id": "10497003",
     "levelList": [
       {
         "level": 1,
@@ -45,16 +80,37 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度与1层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Combustion]强度与1层[Combustion]\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]触发目标1次[Combustion]，随后使其[Combustion]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度与1层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Combustion]强度与1层[Combustion]\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]触发目标1次[Combustion]，随后使其[Combustion]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750104": {
+  "10497004": {
     "a": 0,
-    "id": "9750104",
+    "id": "10497004",
     "levelList": [
       {
         "level": 1,
@@ -63,13 +119,22 @@
         "desc": "[StartBattle]对目标施加3层[Rebuttal]（每回合最多1次）\n[WhenUse]若自身不带有[Rewind]与[RewindWitch]，则获得相当于生命上限50%的护盾",
         "rawDesc": "",
         "abName": "",
-        "coinlist": [{"coindescs": [{"desc": "", "summary": ""}]}]
+        "coinlist": [
+          {
+            "coindescs": [
+              {
+                "desc": "",
+                "summary": ""
+              }
+            ]
+          }
+        ]
       }
     ]
   },
-  "9750111": {
+  "10497011": {
     "a": 0,
-    "id": "9750111",
+    "id": "10497011",
     "levelList": [
       {
         "level": 1,
@@ -78,15 +143,29 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750112": {
+  "10497012": {
     "a": 0,
-    "id": "9750112",
+    "id": "10497012",
     "levelList": [
       {
         "level": 1,
@@ -95,16 +174,37 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750113": {
+  "10497013": {
     "a": 0,
-    "id": "9750113",
+    "id": "10497013",
     "levelList": [
       {
         "level": 1,
@@ -113,50 +213,101 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，随后使其[Laceration]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，随后使其[Laceration]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750114": {
+  "10497014": {
     "a": 0,
-    "id": "9750114",
+    "id": "10497014",
     "levelList": [
       {
         "level": 1,
         "name": "由我来拯救你们",
         "flavor": "趁着我还能维持理智……我必须让她们每个人都堕为魔女。",
-        "desc": "[StartBattle]若自身理智值低于-20点，则恢复10点理智值\n[StartBattle]对目标施加3层[Rebuttal]（每回合最多1次）\n[WhenUse]自身每有10层[Wichization-NikaidouHiro]，使本技能基础威力+1（最多+4）\n[EndBattle]使除自身以外的1名友方单位的理智值降低至-45点（每回合最多1次）；只从可侵蚀且当前未陷入侵蚀的友方单位中选择，优先选择编队顺序靠后的单位",
+        "desc": "[StartBattle]若自身理智值低于-20点，则恢复10点理智值\n[StartBattle]对目标施加3层[Rebuttal]（每回合最多1次）\n[WhenUse]自身每有10层[Wichization-NikaidouHiro]，使本技能基础威力+1（最多+4）\n[EndBattle]使除自身以外的一名可陷入侵蚀，或属于“魔女”的友方单位理智值降低至-45点（每回合最多一次），优先选择编队顺序靠后的单位",
         "rawDesc": "",
         "abName": "",
-        "coinlist": [{"coindescs": [{"desc": "[OnSucceedEvade]使自身恢复5点理智值（最多3次，不会使自身理智值高于-10点）", "summary": ""}]}]
+        "coinlist": [
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedEvade]使自身恢复5点理智值（最多3次，不会使自身理智值高于-10点）",
+                "summary": ""
+              }
+            ]
+          }
+        ]
       }
     ]
   },
-  "9750121": {
+  "10497021": {
     "a": 0,
-    "id": "9750121",
+    "id": "10497021",
     "levelList": [
       {
         "level": 1,
         "name": "这只是为了让你们得到解脱",
         "flavor": "一旦安息仪式失败……唯独这一点，是我无法容忍的……好痛苦，好想解脱……",
-        "desc": "[WhenUse]使自身获得10层[Wichization-NikaidouHiro]；[Wichization-NikaidouHiro]达到50层后，每超出1层，使本技能伤害量+2%（最多+100%）\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1（最多+4）\n[WhenUse]自身的[WitchFactor]层数每有10层，使本技能最终威力+1（最多+10）",
+        "desc": "[WhenUse]使自身获得10层[Wichization-NikaidouHiro]；[Wichization-NikaidouHiro]达到50层后，每超出1层，使本技能伤害量+2%（最多+100%）\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1（最多+4）\n[WhenUse]自身的[WitchFactor]层数每有10层，使本技能最终威力+1（最多+10）\n[EndSkill]若自身理智值低于-10点，则恢复至-10点",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加3级[Laceration]强度与2层[Laceration]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加3级[Laceration]强度与2层[Laceration]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]触发目标3次[Laceration]，随后使其[Laceration]层数-3", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加3级[Laceration]强度与2层[Laceration]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加3级[Laceration]强度与2层[Laceration]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]触发目标3次[Laceration]，随后使其[Laceration]层数-3",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750122": {
+  "10497022": {
     "a": 0,
-    "id": "9750122",
+    "id": "10497022",
     "levelList": [
       {
         "level": 1,
@@ -166,14 +317,21 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]消耗所有单位的[WitchFactor]；每消耗10层，追加目标生命上限1%的固定伤害（最多50%；不同目标分别按自身生命上限计算）", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]消耗所有单位的[WitchFactor]；每消耗10层，追加目标生命上限1%的固定伤害（最多50%；不同目标分别按自身生命上限计算）",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750131": {
+  "10497031": {
     "a": 0,
-    "id": "9750131",
+    "id": "10497031",
     "levelList": [
       {
         "level": 1,
@@ -182,15 +340,29 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750132": {
+  "10497032": {
     "a": 0,
-    "id": "9750132",
+    "id": "10497032",
     "levelList": [
       {
         "level": 1,
@@ -199,16 +371,37 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得1层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[OnSucceedAttack]若目标带有[Rebuttal]，则追加本硬币伤害量50%的傲慢伤害",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]
   },
-  "9750133": {
+  "10497033": {
     "a": 0,
-    "id": "9750133",
+    "id": "10497033",
     "levelList": [
       {
         "level": 1,
@@ -217,9 +410,30 @@
         "rawDesc": "",
         "abName": "",
         "coinlist": [
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]},
-          {"coindescs": [{"desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，随后使其[Laceration]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]", "summary": ""}]}
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加2层[Laceration]\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          },
+          {
+            "coindescs": [
+              {
+                "desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，随后使其[Laceration]层数-1\n[OnSucceedAttack]使自身获得2层[WitchFactor]",
+                "summary": ""
+              }
+            ]
+          }
         ]
       }
     ]

@@ -4,7 +4,11 @@
       "id": 97501001,
       "attributeStockCondition": [],
       "requireIDList": [
+        "Modular/TIMING:EncounterStart/hiroaudio()",
+        "Modular/TIMING:EncounterStart/LUA:nikaidou_hiro/LUAMAIN:hiro_curse_es",
+        "Modular/TIMING:AfterChangeSanity/LUA:nikaidou_hiro/LUAMAIN:hiro_after_change_sanity",
         "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_hit",
+        "Modular/TIMING:EnemyKill/LUA:nikaidou_hiro/LUAMAIN:hiro_kill",
         "Modular/TIMING:RoundStart/LUA:nikaidou_hiro/LUAMAIN:hiro_curse_rs",
         "Modular/TIMING:AfterSlots/LUA:nikaidou_hiro/LUAMAIN:hiro_skill_phase",
         "Modular/TIMING:EndBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_curse_eb",
@@ -25,8 +29,7 @@
       "attributeStockCondition": [],
       "requireIDList": [
         "Modular/TIMING:EncounterStart/aggro(Self,10,next,0)",
-        "Modular/TIMING:DuelClash/LUA:nikaidou_hiro/LUAMAIN:hiro_judge_clash",
-        "Modular/TIMING:ChangeTakeDamage/LUA:nikaidou_hiro/LUAMAIN:hiro_judge_taken"
+        "Modular/TIMING:DuelClash/LUA:nikaidou_hiro/LUAMAIN:hiro_judge_clash"
       ]
     },
     {
@@ -36,13 +39,6 @@
         "Modular/TIMING:EncounterStart/LUA:nikaidou_hiro/LUAMAIN:hiro_repose_es",
         "Modular/TIMING:RoundStart/LUA:nikaidou_hiro/LUAMAIN:hiro_answer_rs",
         "Modular/TIMING:EndBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_bgm_eb"
-      ]
-    },
-    {
-      "id": 97501007,
-      "attributeStockCondition": [],
-      "requireIDList": [
-        "Modular/TIMING:WhenUse/LUA:nikaidou_hiro/LUAMAIN:hiro_repose_ego_use"
       ]
     },
     {

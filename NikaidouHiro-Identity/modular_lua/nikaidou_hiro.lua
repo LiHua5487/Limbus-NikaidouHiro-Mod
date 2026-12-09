@@ -1,10 +1,12 @@
 -- 二阶堂ヒロ 人格 Lua（严格按 SkillSettings.md）
 -- 调用：Modular/TIMING:<时机>/LUA:nikaidou_hiro/LUAMAIN:<函数>(Self)
 
-local SELF, TARGET = "Self", "MainTarget"   -- Modular 目标枚举是 MainTarget，不是 Target
+local SELF, TARGET, HIT_TARGET = "Self", "MainTarget", "Target"
 local WF   = "WitchFactor"
 local WZ   = "Wichization-NikaidouHiro"
 local SHERRY_WZ = "Witchization-TachibanaSherry"
+local SHERRY_MIGHT = "Might"
+local SHERRY_MM    = "MonstrousMight"
 local REB  = "Rebuttal"
 local RW   = "Rewind"
 local RWW  = "RewindWitch"
@@ -23,10 +25,10 @@ local SP_CORROSION = -45         -- 理智触底进入原版 E.G.O 侵蚀（精�
 local SP_DELIV     = -35         -- 魔女化下理智≤-35 触发「解脱」转化
 local REPOSE_MAX   = 13          -- 安息满层 → 触发「魔女安息仪式」转化
 local REPOSE_TEST_BASE = 0       -- 测试用基础安息层数
-local DELIV  = 9750121           -- 三技能-特殊：这只是为了让你们得到解脱
-local RITUAL = 9750122           -- 三技能-特殊：魔女安息仪式
-local DEF_NORMAL = 9750104       -- 常态守备：普通防御
-local DEF_WITCH  = 9750114       -- 魔女化守备：闪避
+local DELIV  = 10497021           -- 三技能-特殊：这只是为了让你们得到解脱
+local RITUAL = 10497022           -- 三技能-特殊：魔女安息仪式
+local DEF_NORMAL = 10497004       -- 常态守备：普通防御
+local DEF_WITCH  = 10497014       -- 魔女化守备：闪避
 
 -- setdata 键
 local D_SP        = 3001   -- 上次同步的理智值
@@ -51,6 +53,7 @@ local D_DELIV_BGM_HELD = 3019 -- 连续可用的「解脱」是否已播过获�
 local D_RITUAL_BGM_HELD = 3020 -- 连续可用的「魔女安息仪式」是否已播过获得 BGM
 local D_DELIV_BGM_NEW = 3021 -- 本回合「解脱」是否刚获得
 local D_RITUAL_BGM_NEW = 3022 -- 本回合「魔女安息仪式」是否刚获得
+local D_IGNORE_SP_LOSS = 3023 -- 临时忽略理智下降→魔女因子（首次魔女化设-20与主动扣理智期间防双算）
 
 local BGM_REPOSE = 1
 local BGM_EXEC   = 2
@@ -101,8 +104,7 @@ local function current_skill_id()
     return 0
 end
 
--- getstat 安全封装：当前引擎不支持该 statName（或 pcall 缺失/getstat 抛错）时统一返回 0，
--- 避免某个 stat 不被 MT 版插件识别时静默崩溃。调用方需自行处理「返回 0」的退化语义。
+-- getstat 安全封装：当前引擎不支持该 statName（或 pcall 缺失/getstat 抛错）时统一返回 0。
 local function safestat(unit, name)
     if pcall == nil then return 0 end
     local ok, v = pcall(getstat, unit, name)
@@ -110,24 +112,43 @@ local function safestat(unit, name)
     return 0
 end
 
+-- 希罗专用 Modular Acquirer 封装（注册于 MainClass.acquirerDict["hiroaction"]，避免全局挂钩 getstat）。
+local function safeaction(unit, name, fallback)
+    if fallback == nil then fallback = 0 end
+    if hiroaction == nil then return fallback end
+    if pcall == nil then
+        local v = hiroaction(unit, name)
+        if type(v) == "number" then return v end
+        return fallback
+    end
+    local ok, v = pcall(hiroaction, unit, name)
+    if ok and type(v) == "number" then return v end
+    return fallback
+end
+
 local function play_hiro_bgm(mode)
     if mode <= 0 or data(D_BGM_MODE) == mode then return end
 
     local ok = 0
     if mode == BGM_EXEC then
-        ok = safestat(SELF, "HiroPlayBgmExecution")
+        ok = safeaction(SELF, "PlayBgmExecution")
     elseif mode == BGM_REPOSE then
-        ok = safestat(SELF, "HiroPlayBgmRepose")
+        ok = safeaction(SELF, "PlayBgmRepose")
     end
     if ok == 1 then setdata(SELF, D_BGM_MODE, mode) end
 end
 
 local function play_hiro_voice(stat)
-    safestat(SELF, stat)
+    if playcustomsound == nil then return end
+    if pcall ~= nil then
+        pcall(playcustomsound, stat, 100)
+    else
+        playcustomsound(stat, 100)
+    end
 end
 
 local function restore_hiro_bgm()
-    safestat(SELF, "HiroRestoreBgm")
+    safeaction(SELF, "RestoreBgm")
     setdata(SELF, D_BGM_MODE, 0)
 end
 
@@ -162,9 +183,9 @@ local function sync_hiro_defense(is_witch, refresh_visual)
     -- 不走 MT 的 changedefense / SetOverrideDefense：二者都会把传入值污染到防御等级显示。
     -- DLL 侧只同步默认守备选择与已装备/残留在仪表盘里的希罗守备技能。
     if is_witch then
-        safestat(SELF, "HiroSyncWitchDefense")
+        safeaction(SELF, "SyncWitchDefense")
     else
-        safestat(SELF, "HiroSyncNormalDefense")
+        safeaction(SELF, "SyncNormalDefense")
     end
     if refresh_visual ~= false and refreshallslotvisual ~= nil then
         if pcall ~= nil then pcall(refreshallslotvisual) else refreshallslotvisual() end
@@ -172,8 +193,10 @@ local function sync_hiro_defense(is_witch, refresh_visual)
 end
 
 -- 「魔女单位」= 单位 keyword 列表含 "Witch"(希罗人格同款 unitKeyword)。
--- haskey 查的是 unitKeywordList(实证 Lemuen haskey(Target,OR,Laterano) 查自定义 unitKeyword)。
+-- 优先走插件 C# 检测，未加载插件时回退 Modular haskey。
 local function is_witch_unit(unit)
+    local cw = safeaction(unit, "IsWitchUnit", -1)
+    if cw >= 0 then return cw == 1 end
     if haskey == nil then return false end
     local ok, v = pcall(haskey, unit, "OR", "Witch")
     return ok and v == 1
@@ -193,24 +216,31 @@ end
 local function enemy_count()
     local units = selecttargets("NoParts99")
     if units == nil then return 0 end
+    local self_fac = (getunitfaction ~= nil) and getunitfaction(SELF) or 1
     local n = 0
     for _, u in ipairs(units) do
         local state = getunitstate(u)
         local fac = (getunitfaction ~= nil) and getunitfaction(u) or -1
-        if (state == 1 or state == 2) and safestat(u, "isRetreated") ~= 1 and fac == 0 then
+        if (state == 1 or state == 2) and safestat(u, "isRetreated") ~= 1 and fac ~= -1 and fac ~= self_fac then
             n = n + 1
         end
     end
     return n
 end
 
+local function has_any_witchization(unit)
+    local cw = safeaction(unit, "HasAnyWitchization", -1)
+    if cw >= 0 then return cw == 1 end
+    return st(unit, WZ) > 0 or st(unit, SHERRY_WZ) > 0
+end
+
 local function repose_current_count()
     local n = enemy_count()
-    if st(SELF, WZ) > 0 then n = n + 1 end
+    if has_any_witchization(SELF) then n = n + 1 end
     local allies = selecttargets("AllyExceptSelf99")
     if allies ~= nil then
         for _, u in ipairs(allies) do
-            if st(u, WZ) > 0 or st(u, SHERRY_WZ) > 0 then n = n + 1 end
+            if has_any_witchization(u) then n = n + 1 end
         end
     end
     return clamp(n, 0, REPOSE_MAX)
@@ -265,19 +295,26 @@ local function find_repose_owner()
 end
 
 -- 自身理智下降→魔女因子：
--- 外因导致的实时理智下降由 NikaidouHiro.dll 的 OnChangeMp 补丁直接追踪；
--- Lua 这里只维护基准值，避免回合开始再次补算造成重复获得因子。
-local function sync_sp()
-    setdata(SELF, D_SP, getsp(SELF))
+-- 通过 Modular 原生 TIMING:AfterChangeSanity 实时追踪外部理智下降，不再在 C# 中全局挂钩 BattleUnitModel.OnChangeMp。
+local function sync_sp_loss()
+    local cur = getsp(SELF)
+    if data(D_SP_INIT) == 1 and data(D_IGNORE_SP_LOSS) == 0 then
+        local lost = data(D_SP) - cur
+        if lost > 0 then gain_factor(lost) end
+    end
+    setdata(SELF, D_SP, cur)
     setdata(SELF, D_SP_INIT, 1)
 end
 
 local function drain_sp(n)               -- 主动失去 n 理智，按实际损失给因子
     if n <= 0 then return end
     local before = getsp(SELF)
-    if before <= SP_CORROSION then sync_sp(); return end
-    safestat(SELF, "HiroSuppressNextMpFactor")
+    if before <= SP_CORROSION then sync_sp_loss(); return end
+    setdata(SELF, D_IGNORE_SP_LOSS, 1)
+    setdata(SELF, D_SP, before)
+    setdata(SELF, D_SP_INIT, 1)
     healsp(SELF, -n)
+    setdata(SELF, D_IGNORE_SP_LOSS, 0)
     local after = getsp(SELF)
     if before > after then gain_factor(before - after) end
     setdata(SELF, D_SP, after)
@@ -316,7 +353,7 @@ local function clear_negatives()
 end
 
 local function is_indiscriminate_id(id)
-    return id == 9750131 or id == 9750132 or id == 9750133
+    return id == 10497031 or id == 10497032 or id == 10497033
 end
 
 local function each_unit(fn)
@@ -331,29 +368,30 @@ local function each_unit(fn)
     end
 end
 
-local function consume_all_witch_factor()
-    local total = 0
-    each_unit(function(u)
-        local wf = st(u, WF)
-        if wf > 0 then
-            total = total + wf
-            buff(u, WF, -wf, 0, 0)
-        end
-    end)
-    return total
-end
-
 ------------------------------------------------------------------
 -- 被动：大魔女的诅咒
 ------------------------------------------------------------------
 
--- 命中+3 / 击杀+5 魔女因子（OnSucceedAttack）
+-- 遭遇开始初始化理智追踪（EncounterStart）
+function hiro_curse_es()
+    setdata(SELF, D_IGNORE_SP_LOSS, 0)
+    setdata(SELF, D_SP, getsp(SELF))
+    setdata(SELF, D_SP_INIT, 1)
+end
+
+-- 理智变化后实时同步魔女因子（AfterChangeSanity）
+function hiro_after_change_sanity()
+    sync_sp_loss()
+end
+
+-- 命中+3（OnSucceedAttack）
 function hiro_hit()
-    if getunitstate(TARGET) == 0 then
-        gain_factor(5)
-    else
-        gain_factor(3)
-    end
+    gain_factor(3)
+end
+
+-- 击杀+10（EnemyKill，按 SkillSettings.md）
+function hiro_kill()
+    gain_factor(10)
 end
 
 function hiro_gain_factor_1()
@@ -371,9 +409,11 @@ local function first_witchization()
 
     local sp = getsp(SELF)
     if sp > -20 then                          -- 理智设为 -20（仅下调；按 spec 不因此效果获得[魔女因子]）
-        safestat(SELF, "HiroSuppressNextMpFactor")
+        setdata(SELF, D_IGNORE_SP_LOSS, 1)
+        setdata(SELF, D_SP, sp)
         healsp(SELF, -20 - sp)
-        setdata(SELF, D_SP, getsp(SELF))      -- 同步追踪值，避免随后 sync_sp 把这次下降算成因子
+        setdata(SELF, D_IGNORE_SP_LOSS, 0)
+        setdata(SELF, D_SP, getsp(SELF))      -- 同步追踪值，避免随后 sync_sp_loss 把这次下降算成因子
         setdata(SELF, D_SP_INIT, 1)
     end
 
@@ -396,8 +436,8 @@ function hiro_curse_rs()
     setdata(SELF, D_EVADE, 0)
     setdata(SELF, D_DEF_SP, 0)
 
-    -- 先结算致命伤的回溯，再允许魔女化把普通回溯转换掉。
-    if data(D_PENDING) ~= 0 or gethp(SELF, "normal") <= 1 then
+    -- 先结算致命伤的回溯，再允许魔女化把普通回溯转换掉（严格以 C# 实触发标记 D_PENDING 为准）。
+    if data(D_PENDING) ~= 0 then
         hiro_revive()
     end
 
@@ -405,7 +445,7 @@ function hiro_curse_rs()
     -- 不在此处重置则 setimmortal(1) 会在失去回溯后粘连 → 永不死亡（锁血老 bug）。
     if st(SELF, RWW) > 0 or st(SELF, RW) > 0 then setimmortal(1) else setimmortal(0) end
 
-    sync_sp()                                -- 自身外部理智损失 → 因子
+    sync_sp_loss()                           -- 自身外部理智损失 → 因子（兜底同步）
 
     -- 首次触发魔女化：理智≤-20 或 魔女因子≥50
     if st(SELF, WZ) == 0 and data(D_FIRST_WZ) == 0 then
@@ -448,40 +488,40 @@ function hiro_skill_phase()
     local w = st(SELF, WZ)
     set_hiro_appearance(w > 0)
     if w > 0 then
-        local s1, s2, s3 = 9750111, 9750112, 9750113
-        if w >= 50 then s1, s2, s3 = 9750131, 9750132, 9750133 end
+        local s1, s2, s3 = 10497011, 10497012, 10497013
+        if w >= 50 then s1, s2, s3 = 10497031, 10497032, 10497033 end
         -- 全槽：把 基础/无差别/残留特殊 统一成对应魔女技能
-        skillslotreplace("All", 9750101, s1)
-        skillslotreplace("All", 9750111, s1)
-        skillslotreplace("All", 9750131, s1)
-        skillslotreplace("All", 9750102, s2)
-        skillslotreplace("All", 9750112, s2)
-        skillslotreplace("All", 9750132, s2)
-        skillslotreplace("All", 9750103, s3)
-        skillslotreplace("All", 9750113, s3)
-        skillslotreplace("All", 9750133, s3)
+        skillslotreplace("All", 10497001, s1)
+        skillslotreplace("All", 10497011, s1)
+        skillslotreplace("All", 10497031, s1)
+        skillslotreplace("All", 10497002, s2)
+        skillslotreplace("All", 10497012, s2)
+        skillslotreplace("All", 10497032, s2)
+        skillslotreplace("All", 10497003, s3)
+        skillslotreplace("All", 10497013, s3)
+        skillslotreplace("All", 10497033, s3)
         skillslotreplace("All", DELIV, s1)     -- 清掉残留的特殊技能(下面只在 slot0 重新放)
         skillslotreplace("All", RITUAL, s1)
         -- 转化基础技能为特殊技能：解脱与安息仪式可同回合并存(各转化一张基础技能，
         -- 由 DLL ReplaceFirstBaseSkill 依次替换最左侧的两张基础技能)。
         local got_deliv = false
         local got_ritual = false
-        if data(D_WANT_DELIV) == 1 then got_deliv = safestat(SELF, "HiroReplaceDeliverance") == 1 end
-        if data(D_WANT_RITUAL) == 1 then got_ritual = safestat(SELF, "HiroReplaceRitual") == 1 end
+        if data(D_WANT_DELIV) == 1 then got_deliv = safeaction(SELF, "ReplaceDeliverance") == 1 end
+        if data(D_WANT_RITUAL) == 1 then got_ritual = safeaction(SELF, "ReplaceRitual") == 1 end
         play_new_special_bgm(got_deliv, got_ritual)
         sync_hiro_defense(true)
     else
-        skillslotreplace("All", 9750111, 9750101)
-        skillslotreplace("All", 9750131, 9750101)
-        skillslotreplace("All", 9750112, 9750102)
-        skillslotreplace("All", 9750132, 9750102)
-        skillslotreplace("All", 9750113, 9750103)
-        skillslotreplace("All", 9750133, 9750103)
-        skillslotreplace("All", DELIV, 9750101)
-        skillslotreplace("All", RITUAL, 9750101)
+        skillslotreplace("All", 10497011, 10497001)
+        skillslotreplace("All", 10497031, 10497001)
+        skillslotreplace("All", 10497012, 10497002)
+        skillslotreplace("All", 10497032, 10497002)
+        skillslotreplace("All", 10497013, 10497003)
+        skillslotreplace("All", 10497033, 10497003)
+        skillslotreplace("All", DELIV, 10497001)
+        skillslotreplace("All", RITUAL, 10497001)
         -- 安息仪式可在常态(非魔女化)获取；解脱需魔女化(hiro_answer_rs 仅在 WZ>0 设 D_WANT_DELIV)。
         local got_ritual = false
-        if data(D_WANT_RITUAL) == 1 then got_ritual = safestat(SELF, "HiroReplaceRitual") == 1 end
+        if data(D_WANT_RITUAL) == 1 then got_ritual = safeaction(SELF, "ReplaceRitual") == 1 end
         play_new_special_bgm(false, got_ritual)
         sync_hiro_defense(false)
     end
@@ -501,13 +541,9 @@ function hiro_immortal()
     end
 end
 
--- 下回合开始复活（RoundStart）。pending 优先，血量≤1 作兜底
+-- 下回合开始复活（RoundStart）。仅在 C# HiroRewindImmortalityPatch 真正触发免死并置位 D_PENDING 后生效。
 function hiro_revive()
     local pending = data(D_PENDING)
-    if pending == 0 and gethp(SELF, "normal") <= 1 then
-        if st(SELF, RWW) > 0 then pending = 2
-        elseif st(SELF, RW) > 0 then pending = 1 end
-    end
     if pending == 0 then return end
 
     if pending == 2 then
@@ -539,26 +575,8 @@ function hiro_judge_clash()
     if st(TARGET, REB) > 0 then clash(2) end
 end
 
--- ChangeTakeDamage（TARGET=攻击者）：综合 审判开庭(带反驳单位+20%) / 安息(每层±2%) / EGO侵蚀技能(-80%)。
--- 合并到一处、只调一次 setdmgtaken——多个 ChangeTakeDamage 钩子各调一次会互相覆盖。
-function hiro_judge_taken()
-    local dmg = getdmg()
-    if dmg <= 0 then return end
-    local mult = 1.0
-    if st(TARGET, REB) > 0 then mult = mult * 1.2 end                 -- 审判开庭：来自带反驳单位+20%
-    local rep = st(SELF, REP)
-    if rep > 0 then
-        local per = (st(SELF, WZ) > 0) and -0.02 or 0.02             -- 安息：魔女化下-2%/层，否则+2%/层
-        mult = mult * (1.0 + per * rep)
-    end
-    local ego = (getskillegotype ~= nil) and getskillegotype(TARGET) or 0
-    if ego == 2 or ego == 3 or ego == 4 then mult = mult * 0.2 end    -- 受EGO侵蚀技能伤害-80%
-    if mult ~= 1.0 then
-        local r = math.floor(dmg * mult)
-        if r < 0 then r = 0 end
-        setdmgtaken(r)
-    end
-end
+-- 受击伤害修正（审判开庭+20% / 安息±2% / 侵蚀EGO-80%）已迁至 C# HiroChangeTakeDamagePatch，
+-- 避免 Modular 5.4.0 PacketChangeTakeDamage 导致 Lua ChangeTakeDamage 失效。
 
 ------------------------------------------------------------------
 -- 被动：恐怕，再也回不去了（持有 暴怒×2 傲慢×2）
@@ -608,89 +626,79 @@ end
 
 function hiro_power()
     local id = current_skill_id()
-    local wf = st(SELF, WF)
-    local sum = st(TARGET, COMB) + st(TARGET, LAC)
+    local dmg_add = 0
 
-    -- 仪礼剑：对异想体/理智<0敌人伤害+10%；对「魔女单位」(unitKeyword 含 Witch)伤害+50%
-    if st(SELF, RS) > 0 then
+    -- 仪礼剑：对异想体/理智<0敌人伤害+10%；对「魔女单位」(unitKeyword 含 Witch)伤害+50%。
+    -- 安息仪式使用时消耗仪礼剑转化为独立+100%，不重复叠加仪礼剑常驻增伤。
+    if id ~= RITUAL and st(SELF, RS) > 0 then
         local focused = 0
         if isfocused ~= nil then focused = isfocused() end
-        if focused == 1 or getsp(TARGET) < 0 then dmgmult(10) end
-        if is_witch_unit(TARGET) then dmgmult(50) end
+        if focused == 1 or getsp(TARGET) < 0 then dmg_add = dmg_add + 10 end
+        if is_witch_unit(TARGET) then dmg_add = dmg_add + 50 end
     end
 
-    if id == 9750101 then
-        -- 硬币/基础威力改用技能原生 power-adder(见 Hiro-Skills.json)，上仪表盘
-    elseif id == 9750102 then
-        -- 硬币/基础威力改用技能原生 power-adder(见 Hiro-Skills.json)，上仪表盘
-    elseif id == 9750103 then
+    if id == 10497001 then
+        -- 烧伤+流血硬币威力由 C# HiroStatusSumPowerPatch 计算，魔女因子基础威力由原生脚本计算
+    elseif id == 10497002 then
+        -- 同上
+    elseif id == 10497003 then
         gain_factor(5)
-        wf = st(SELF, WF)
         local reb = st(TARGET, REB)
         if reb > 0 then
             makeunbreakable("all")
-            dmgmult(clamp(reb * 10, 0, 50))
+            dmg_add = dmg_add + clamp(reb * 10, 0, 50)
         end
-    elseif id == 9750111 or id == 9750131 then
+    elseif id == 10497011 or id == 10497031 then
         drain_sp(clamp(5 + math.floor(st(SELF, WZ) / 5), 0, 7))
-    elseif id == 9750112 or id == 9750132 then
+    elseif id == 10497012 or id == 10497032 then
         drain_sp(clamp(5 + math.floor(st(SELF, WZ) / 5), 0, 10))
-    elseif id == 9750113 or id == 9750133 then
+    elseif id == 10497013 or id == 10497033 then
         local reb = st(TARGET, REB)
-        if reb > 0 then dmgmult(clamp(reb * 10, 0, 50)) end
+        if reb > 0 then dmg_add = dmg_add + clamp(reb * 10, 0, 50) end
         drain_sp(clamp(5 + math.floor(st(SELF, WZ) / 5), 0, 10))
-    elseif id == 9750121 then
-        -- 解脱：获得10层魔女化；魔女化超出50每层+2%伤害(最多100)；sum/6基础(最多4)；wf/10最终(最多10)；不降低理智
+    elseif id == 10497021 then
+        -- 解脱：获得10层魔女化；魔女化超出50每层+2%伤害(最多100)；不降低理智
         setdata(SELF, D_DELIV_BGM_HELD, 0)
         setdata(SELF, D_DELIV_BGM_NEW, 0)
         buff(SELF, WZ, 10, 0, 0)
         local w = st(SELF, WZ)
-        if w > 50 then dmgmult(clamp((w - 50) * 2, 0, 100)) end
-    elseif id == 9750122 then
-        -- 安息仪式：消耗[仪礼剑]+100%伤害；消耗所有[安息]每层+1基础(最多13)；wf/10最终(最多10)；
-        -- 失理智(最多15、不低于-40)。[魔女因子]在硬币命中时消耗。
-        if st(SELF, RS) > 0 then destroybuff(SELF, RS, 0, 99, 1); dmgmult(100) end
+        if w > 50 then dmg_add = dmg_add + clamp((w - 50) * 2, 0, 100) end
+    elseif id == 10497022 then
+        -- 安息仪式：消耗[仪礼剑]+100%伤害；消耗所有[安息]每层+1基础(最多13)；
+        -- 失理智(最多15、不低于-40)。[魔女因子]消耗与按各目标生命上限追加固定伤害在硬币 I 命中时由 C# hiroritualhit() 结算。
+        if st(SELF, RS) > 0 then
+            destroybuff(SELF, RS, 0, 99, 1)
+            dmg_add = dmg_add + 100
+        end
         local rep = st(SELF, REP)
         if rep > 0 then
             base(clamp(rep, 0, 13))
             buff(SELF, REP, -rep, 0, 0)
             setdata(SELF, D_REPOSE_ACC, 0)
         end
-        -- 安息固伤：消耗所有单位[魔女因子]→按总量给每个敌方目标叠 mark 层隐形标记[ReposeMark]，
-        -- 由硬币上的原生 GiveAdditionalDmgViaEachTargetBuffStackAndMaxHpRatio 读取，
-        -- 对各目标「各自生命上限 × mark%」打出独立追加伤害(里卡多式；mark=总消耗/10、≤50；value 0.01=每层1%)。
-        local total = consume_all_witch_factor()
-        local mark = clamp(math.floor(total / 10), 0, 50)
-        if mark > 0 then
-            local foes = selecttargets("Enemy99")
-            if foes ~= nil then
-                for _, u in ipairs(foes) do buff(u, RMARK, mark, 0, 0) end
-            end
-        end
         local d = clamp(5 + math.floor(st(SELF, WZ) / 5), 0, 15)
         local cur = getsp(SELF)
         if cur - d < -40 then d = cur + 40 end          -- 不低于 -40
         if d > 0 then drain_sp(d) end
     end
-end
 
-function hiro_ritual_visual()
-    if current_skill_id() == RITUAL then set_hiro_ritual_appearance(true) end
+    -- Modular ConsequenceDmgMult 是覆写而非累加，故汇总后统一调用一次 dmgmult()
+    if dmg_add ~= 0 then dmgmult(dmg_add) end
 end
 
 function hiro_voice_skill()
     local id = current_skill_id()
-    if id == 9750101 then
+    if id == 10497001 then
         play_hiro_voice("HiroPlayVoiceNormalS1")
-    elseif id == 9750102 then
+    elseif id == 10497002 then
         play_hiro_voice("HiroPlayVoiceNormalS2")
-    elseif id == 9750103 then
+    elseif id == 10497003 then
         play_hiro_voice("HiroPlayVoiceNormalS3")
-    elseif id == 9750111 or id == 9750131 then
+    elseif id == 10497011 or id == 10497031 then
         play_hiro_voice("HiroPlayVoiceWitchS1")
-    elseif id == 9750112 or id == 9750132 then
+    elseif id == 10497012 or id == 10497032 then
         play_hiro_voice("HiroPlayVoiceWitchS2")
-    elseif id == 9750113 or id == 9750133 then
+    elseif id == 10497013 or id == 10497033 then
         play_hiro_voice("HiroPlayVoiceWitchS3")
     elseif id == DELIV then
         play_hiro_voice("HiroPlayVoiceDeliverance")
@@ -717,24 +725,24 @@ function hiro_before_use()
         -- 正常情况下该行动不会进入 BeforeUse，这里只保留防御性返回。
         if id == DELIV then
             return
-        elseif id == 9750111 or id == 9750131 then
-            changeskill(9750101)
-        elseif id == 9750112 or id == 9750132 then
-            changeskill(9750102)
-        elseif id == 9750113 or id == 9750133 then
-            changeskill(9750103)
+        elseif id == 10497011 or id == 10497031 then
+            changeskill(10497001)
+        elseif id == 10497012 or id == 10497032 then
+            changeskill(10497002)
+        elseif id == 10497013 or id == 10497033 then
+            changeskill(10497003)
         end
         return
     end
 
     if id == DELIV then return end   -- 仍在魔女化：允许发动解脱
-    local s1, s2, s3 = 9750111, 9750112, 9750113
-    if w >= 50 then s1, s2, s3 = 9750131, 9750132, 9750133 end
-    if id == 9750101 or id == 9750111 or id == 9750131 then
+    local s1, s2, s3 = 10497011, 10497012, 10497013
+    if w >= 50 then s1, s2, s3 = 10497031, 10497032, 10497033 end
+    if id == 10497001 or id == 10497011 or id == 10497031 then
         if id ~= s1 then changeskill(s1) end
-    elseif id == 9750102 or id == 9750112 or id == 9750132 then
+    elseif id == 10497002 or id == 10497012 or id == 10497032 then
         if id ~= s2 then changeskill(s2) end
-    elseif id == 9750103 or id == 9750113 or id == 9750133 then
+    elseif id == 10497003 or id == 10497013 or id == 10497033 then
         if id ~= s3 then changeskill(s3) end
     end
 end
@@ -746,7 +754,7 @@ function hiro_rebuttal_skill()
         setdata(SELF, D_REB_SKILL, 1)
     end
     local id = current_skill_id()
-    if (id == 9750112 or id == 9750132) and st(TARGET, REB) > 0 then
+    if (id == 10497012 or id == 10497032) and st(TARGET, REB) > 0 then
         dmgmult(clamp(st(TARGET, REB) * 10, 0, 30))
     end
 end
@@ -758,55 +766,61 @@ function hiro_skill3_after()
     if s == 0 or s == 2 then gain_factor(20) end
 end
 
--- 硬币：目标带反驳→追加50%傲慢伤害
+-- 解脱攻击后：若自身理智值低于 -10 点，则恢复至 -10 点（EndSkill，按 SkillSettings.md）
+function hiro_deliv_after()
+    local sp = getsp(SELF)
+    if sp < -10 then heal_self_sp(-10 - sp) end
+end
+
+-- 硬币：目标带反驳→追加50%傲慢伤害（OnSucceedAttack 使用 HIT_TARGET 以支持多目标）
 function hiro_pride_bonus()
-    if st(TARGET, REB) > 0 then
+    if st(HIT_TARGET, REB) > 0 then
         local dmg = getdmg()
-        if dmg > 0 then bonusdmg(TARGET, math.floor(dmg * 0.5), -1, PRIDE) end
+        if dmg > 0 then bonusdmg(HIT_TARGET, math.floor(dmg * 0.5), -1, PRIDE) end
     end
 end
 
--- 仪礼剑：施加[流血]层数/强度时 +1
+-- 仪礼剑：施加[流血]层数/强度时 +1（OnSucceedAttack 使用 HIT_TARGET 精准施加给当前命中目标）
 function hiro_ritual_bleed_stack()
-    if st(SELF, RS) > 0 then buff(TARGET, LAC, 0, 1, 0) end
+    if st(SELF, RS) > 0 then buff(HIT_TARGET, LAC, 0, 1, 0) end
 end
 function hiro_ritual_bleed_potency()
-    if st(SELF, RS) > 0 then buff(TARGET, LAC, 1, 0, 0) end
+    if st(SELF, RS) > 0 then buff(HIT_TARGET, LAC, 1, 0, 0) end
 end
 
 -- 仪礼剑：基础技能最后一枚硬币命中时，额外触发1次[流血]，且不额外消耗[流血]次数。
 -- JSON 中在 before/after 中间接一段 ForceToActivateBuffOSA；有仪礼剑时先临时+1次数供原生触发消耗，
 -- 无仪礼剑时临时藏起目标流血，避免无条件原生触发脚本误触发。
 function hiro_rs_bleed_gate_before()
-    setdata(TARGET, D_RS_LAC_STACK_HELD, 0)
-    setdata(TARGET, D_RS_LAC_TURN_HELD, 0)
+    setdata(HIT_TARGET, D_RS_LAC_STACK_HELD, 0)
+    setdata(HIT_TARGET, D_RS_LAC_TURN_HELD, 0)
 
-    local p = st(TARGET, LAC)
-    local c = ct(TARGET, LAC)
+    local p = st(HIT_TARGET, LAC)
+    local c = ct(HIT_TARGET, LAC)
     if st(SELF, RS) > 0 then
-        if p > 0 then buff(TARGET, LAC, 0, 1, 0) end
+        if p > 0 then buff(HIT_TARGET, LAC, 0, 1, 0) end
         return
     end
 
     if p ~= 0 or c ~= 0 then
-        setdata(TARGET, D_RS_LAC_STACK_HELD, p)
-        setdata(TARGET, D_RS_LAC_TURN_HELD, c)
-        buff(TARGET, LAC, -p, -c, 0)
+        setdata(HIT_TARGET, D_RS_LAC_STACK_HELD, p)
+        setdata(HIT_TARGET, D_RS_LAC_TURN_HELD, c)
+        buff(HIT_TARGET, LAC, -p, -c, 0)
     end
 end
 
 function hiro_rs_bleed_gate_after()
-    local p = unitdata(TARGET, D_RS_LAC_STACK_HELD)
-    local c = unitdata(TARGET, D_RS_LAC_TURN_HELD)
-    if p ~= 0 or c ~= 0 then buff(TARGET, LAC, p, c, 0) end
-    setdata(TARGET, D_RS_LAC_STACK_HELD, 0)
-    setdata(TARGET, D_RS_LAC_TURN_HELD, 0)
+    local p = unitdata(HIT_TARGET, D_RS_LAC_STACK_HELD)
+    local c = unitdata(HIT_TARGET, D_RS_LAC_TURN_HELD)
+    if p ~= 0 or c ~= 0 then buff(HIT_TARGET, LAC, p, c, 0) end
+    setdata(HIT_TARGET, D_RS_LAC_STACK_HELD, 0)
+    setdata(HIT_TARGET, D_RS_LAC_TURN_HELD, 0)
 end
 
 -- 烧伤/流血「触发」已改用 JSON 原生 ForceToActivateBuffOSA / ...ValueTimes（命中时引爆）：
 -- 原版人格写法（参考 Ryoshu 1031005 流血 / 1041506 烧伤 / 解脱用 ...ValueTimes value:3），
 -- 命中即结算独立伤害数字，且每触发1次自动消耗1层（次数），无需 Lua 再手动减层。
--- 详见 Hiro-Skills.json 的 9750103/9750113/9750133/9750121 各三技能 III 硬币。
+-- 详见 Hiro-Skills.json 的 10497003/10497013/10497033/10497021 各三技能 III 硬币。
 
 ------------------------------------------------------------------
 -- 守备技能
@@ -857,19 +871,19 @@ function hiro_def_witch_endround()
     local allies = selecttargets("AllyExceptSelf99")
     if allies == nil or #allies == 0 then return end
 
-    -- 合格 = 可侵蚀 且 当前未陷入侵蚀；在合格者里取 deployment(编号) 最大者=最靠后。
-    --  · 未陷入侵蚀：理智 > -45（用户定义；已侵蚀/恐慌者理智已触底，被排除）。
-    --  · 可侵蚀：getstat(u,"CanBeErodedUnit")，由本 mod 配套的只读插件 HiroCorrosionStat.dll 暴露
-    --    引擎自带的 BattleUnitModel.CanBeErodedUnit()（=有理智槽 且 带可侵蚀EGO，"只带初始EGO"的判 0）。
-    --    1=可侵蚀 / 0=不可 / -1=插件未加载→退回近似(有理智槽 hasMp 或 getsp~=0，无法排除只带初始EGO者)。
+    -- 合格 = (可侵蚀 或 属于"魔女"单位) 且 当前未陷入侵蚀；在合格者里取 deployment(编号) 最大者=最靠后。
+    --  · 未陷入侵蚀：理智 > -45（已侵蚀/恐慌者理智已触底，被排除）。
+    --  · 可侵蚀：hiroaction(u,"CanBeErodedUnit")（有理智槽 且 带可侵蚀EGO）；
+    --    或 is_witch_unit(u)（人格单位关键字含 "Witch"，即便仅装备默认 ZAYIN E.G.O 也可选中）。
     local pick, best = nil, nil
     for _, u in ipairs(allies) do
         local sp = getsp(u)
-        local ce = safestat(u, "CanBeErodedUnit")
+        local ce = safeaction(u, "CanBeErodedUnit", -1)
         local corrodible
         if ce >= 0 then corrodible = (ce == 1)
         else corrodible = (safestat(u, "hasMp") == 1) or (sp ~= 0) end
-        if sp > SP_CORROSION and corrodible then
+        local eligible = corrodible or is_witch_unit(u)
+        if sp > SP_CORROSION and eligible then
             local order = safestat(u, "deployment")         -- 编号越大=编队越靠后（已实测 deployment 可用）
             if best == nil or order >= best then
                 best, pick = order, u
@@ -878,7 +892,7 @@ function hiro_def_witch_endround()
     end
     if pick == nil then return end
 
-    getstat(pick, "HiroSetSpCorrosion")                    -- 直接将理智设为 -45，不走理智伤害流程
+    safeaction(pick, "SetSpCorrosion")                      -- 直接将理智设为 -45，不走理智伤害流程
     setdata(SELF, D_DEF_SP, 1)
 end
 
@@ -892,14 +906,6 @@ function hiro_repose_es()
     setdata(SELF, D_REPOSE_OWNER, 1)
     setdata(SELF, D_REPOSE_ACC, 0)
     sync_repose()
-end
-
--- 友方监听被动：任意友方使用侵蚀EGO技能时，使带「我带着一切答案」的希罗累积1层安息。
-function hiro_repose_ego_use()
-    local owner = find_repose_owner()
-    if owner == nil or unitdata(owner, D_REPOSE_LOCK) == 1 then return end
-    local ego = (getskillegotype ~= nil) and getskillegotype(SELF) or 0
-    if ego == 2 or ego == 3 or ego == 4 then add_repose_acc_to(owner, 1) end
 end
 
 -- 回合开始：①安息获取(侵蚀友方数)；②决定本回合三技能槽转化(解脱/安息仪式)。
@@ -946,14 +952,23 @@ function hiro_bgm_eb()
     restore_hiro_bgm()
 end
 
--- 安息仪式·攻击后：解除所有单位[魔女化]，自身此后无法再获得[安息]。
+-- 安息仪式·攻击后：解除所有单位[魔女化]（若解除雪莉魔女化则同步将[怪力]折回[力]），自身此后无法再获得[安息]。
 function hiro_ritual_after()
     setdata(SELF, D_RITUAL_BGM_HELD, 0)
     setdata(SELF, D_RITUAL_BGM_NEW, 0)
     each_unit(function(u)
+        local had_sherry_wz = st(u, SHERRY_WZ) > 0
         destroybuff(u, WZ, 0, 99, 1)
         destroybuff(u, SHERRY_WZ, 0, 99, 1)
-        destroybuff(u, RMARK, 0, 99, 1)   -- 清掉本次安息固伤用过的隐形标记
+        destroybuff(u, RMARK, 0, 99, 1)
+        if had_sherry_wz then
+            local mm_s = st(u, SHERRY_MM)
+            local mm_c = ct(u, SHERRY_MM)
+            if mm_s > 0 or mm_c > 0 then
+                buff(u, SHERRY_MM, -mm_s, -mm_c, 0)
+                buff(u, SHERRY_MIGHT, mm_s, mm_c, 0)
+            end
+        end
     end)
     setdata(SELF, D_REPOSE_LOCK, 1)
     -- 攻击后：若理智<0，恢复至0，并按此前与0的差值额外恢复(每相差1点+1)→最终理智=原值的相反数。
@@ -961,14 +976,3 @@ function hiro_ritual_after()
     local sp = getsp(SELF)
     if sp < 0 then heal_self_sp(-sp * 2) end
 end
-
-function hiro_ritual_restore()
-    set_hiro_appearance(false, true)
-    setdata(SELF, D_APPEAR, 0)
-end
-
--- 安息固伤已改为「WhenUse 消耗魔女因子→给敌方叠隐形标记[ReposeMark]」+ 硬币上的原生
--- GiveAdditionalDmgViaEachTargetBuffStackAndMaxHpRatio（里卡多 RicardoBookRaid 同款，见 hiro_power 9750122 分支）。
--- 原生脚本自带独立伤害数字、且各目标按各自生命上限结算，不再需要 Lua bonusdmg。
-
--- (解脱三硬币「触发3次流血+减3层」已改由 JSON 原生 ForceToActivateBuffOSAValueTimes value:3 实现，见上方说明)

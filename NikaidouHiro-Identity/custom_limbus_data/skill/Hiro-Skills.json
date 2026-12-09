@@ -1,12 +1,12 @@
 {
   "list": [
     {
-      "id": 9750101,
+      "id": 10497001,
       "skillTier": 1,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750101,
+          "iconID": 10497001,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -22,6 +22,9 @@
           "skillLevelCorrection": 2,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -32,15 +35,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "CoinScaleAdderViaBothBuffSumCheckDevideByStackWithLimit2",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit2",
@@ -94,12 +88,12 @@
       ]
     },
     {
-      "id": 9750102,
+      "id": 10497002,
       "skillTier": 2,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750102,
+          "iconID": 10497002,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -115,6 +109,9 @@
           "skillLevelCorrection": 3,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -125,15 +122,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "CoinScaleAdderViaBothBuffSumCheckDevideByStackWithLimit1",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit3",
@@ -242,12 +230,12 @@
       ]
     },
     {
-      "id": 9750103,
+      "id": 10497003,
       "skillTier": 3,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750103,
+          "iconID": 10497003,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -263,6 +251,9 @@
           "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -276,15 +267,6 @@
             },
             {
               "scriptName": "Modular/TIMING:EndSkill/LUA:nikaidou_hiro/LUAMAIN:hiro_skill3_after"
-            },
-            {
-              "scriptName": "CoinScaleAdderViaBothBuffSumCheckDevideByStackWithLimit1",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit4",
@@ -387,12 +369,12 @@
       ]
     },
     {
-      "id": 9750111,
+      "id": 10497011,
       "skillTier": 1,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750111,
+          "iconID": 10497011,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -408,6 +390,9 @@
           "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -418,15 +403,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit2",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
@@ -450,7 +426,7 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -471,7 +447,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -505,13 +481,13 @@
       ]
     },
     {
-      "id": 9750131,
+      "id": 10497031,
       "skillTier": 1,
       "isHiddenForUI": true,
       "skillData": [
         {
           "skillTargetType": "RANDOM",
-          "iconID": 9750111,
+          "iconID": 10497011,
           "canTeamKill": true,
           "canDuel": true,
           "canChangeTarget": false,
@@ -527,6 +503,9 @@
           "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -537,15 +516,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit2",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
@@ -572,7 +542,7 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -593,7 +563,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -627,12 +597,12 @@
       ]
     },
     {
-      "id": 9750112,
+      "id": 10497012,
       "skillTier": 2,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750112,
+          "iconID": 10497012,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -648,6 +618,9 @@
           "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -658,15 +631,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit3",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
@@ -689,7 +653,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -711,7 +675,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -754,13 +718,13 @@
       ]
     },
     {
-      "id": 9750132,
+      "id": 10497032,
       "skillTier": 2,
       "isHiddenForUI": true,
       "skillData": [
         {
           "skillTargetType": "RANDOM",
-          "iconID": 9750112,
+          "iconID": 10497012,
           "canTeamKill": true,
           "canDuel": true,
           "canChangeTarget": false,
@@ -776,6 +740,9 @@
           "skillLevelCorrection": 4,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -786,15 +753,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit3",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
@@ -820,7 +778,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -842,7 +800,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -885,12 +843,12 @@
       ]
     },
     {
-      "id": 9750113,
+      "id": 10497013,
       "skillTier": 3,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750113,
+          "iconID": 10497013,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -906,6 +864,9 @@
           "skillLevelCorrection": 5,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -916,15 +877,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit4",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit8",
@@ -954,7 +906,7 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -981,7 +933,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -1041,13 +993,13 @@
       ]
     },
     {
-      "id": 9750133,
+      "id": 10497033,
       "skillTier": 3,
       "isHiddenForUI": true,
       "skillData": [
         {
           "skillTargetType": "RANDOM",
-          "iconID": 9750113,
+          "iconID": 10497013,
           "canTeamKill": true,
           "canDuel": true,
           "canChangeTarget": false,
@@ -1063,6 +1015,9 @@
           "skillLevelCorrection": 5,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -1073,15 +1028,6 @@
             },
             {
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit4",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
             },
             {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit8",
@@ -1114,7 +1060,7 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -1141,7 +1087,7 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
@@ -1201,12 +1147,12 @@
       ]
     },
     {
-      "id": 9750121,
+      "id": 10497021,
       "skillTier": 3,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750121,
+          "iconID": 10497021,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -1222,6 +1168,9 @@
           "skillLevelCorrection": 5,
           "abilityScriptList": [
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -1234,15 +1183,6 @@
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
             },
             {
-              "scriptName": "SkillPowerAdderOnUseViaBothBuffSumCheckDevideByStackWithLimit4",
-              "buffData": {
-                "buffKeyword": "Laceration",
-                "stack": 6,
-                "turn": 0,
-                "value": 1
-              }
-            },
-            {
               "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit10",
               "buffData": {
                 "buffKeyword": "WitchFactor",
@@ -1251,6 +1191,9 @@
                 "turn": 0,
                 "value": 1
               }
+            },
+            {
+              "scriptName": "Modular/TIMING:EndSkill/LUA:nikaidou_hiro/LUAMAIN:hiro_deliv_after"
             }
           ],
           "coinList": [
@@ -1269,8 +1212,8 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 2,
-                    "turn": 1,
+                    "stack": 3,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -1297,8 +1240,8 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 2,
-                    "turn": 1,
+                    "stack": 3,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 },
@@ -1339,12 +1282,12 @@
       ]
     },
     {
-      "id": 9750122,
+      "id": 10497022,
       "skillTier": 3,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750122,
+          "iconID": 10497022,
           "canTeamKill": false,
           "canDuel": true,
           "canChangeTarget": true,
@@ -1359,6 +1302,9 @@
           "defaultValue": 10,
           "skillLevelCorrection": 5,
           "abilityScriptList": [
+            {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
             {
               "scriptName": "CannotReusedSkill"
             },
@@ -1407,11 +1353,7 @@
                   "scriptName": "SuperCoin"
                 },
                 {
-                  "scriptName": "GiveAdditionalDmgViaEachTargetBuffStackAndMaxHpRatioOnSuccessAttackUsableCoin",
-                  "buffData": {
-                    "buffKeyword": "ReposeMark",
-                    "value": 0.01
-                  }
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualhit()"
                 }
               ]
             }
@@ -1420,12 +1362,12 @@
       ]
     },
     {
-      "id": 9750104,
+      "id": 10497004,
       "skillTier": 1,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750104,
+          "iconID": 10497004,
           "canTeamKill": false,
           "canDuel": false,
           "canChangeTarget": true,
@@ -1440,6 +1382,9 @@
           "defaultValue": 5,
           "skillLevelCorrection": -2,
           "abilityScriptList": [
+            {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
             {
               "scriptName": "Modular/TIMING:WhenUse/LUA:nikaidou_hiro/LUAMAIN:hiro_guard_shield"
             },
@@ -1457,12 +1402,12 @@
       ]
     },
     {
-      "id": 9750114,
+      "id": 10497014,
       "skillTier": 1,
       "skillData": [
         {
           "skillTargetType": "FRONT",
-          "iconID": 9750114,
+          "iconID": 10497014,
           "canTeamKill": false,
           "canDuel": false,
           "canChangeTarget": true,
@@ -1477,6 +1422,9 @@
           "defaultValue": 16,
           "skillLevelCorrection": -2,
           "abilityScriptList": [
+            {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
+            },
             {
               "scriptName": "Modular/TIMING:StartBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_def_witch_start"
             },
