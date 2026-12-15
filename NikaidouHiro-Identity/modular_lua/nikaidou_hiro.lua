@@ -484,11 +484,11 @@ function hiro_curse_rs()
     if w > 0 then
         if getsp(SELF) > 0 then drain_sp(getsp(SELF)) end          -- 理智不高于0
         drain_sp(clamp(math.floor(w / 4), 0, 15))                  -- 回合开始降(层/4)理智
-        -- 回合开始：获得(层/2)层[攻击等级提升](≤5)与[迅捷](≤3)，均为本回合关键词Buff，不累积
+        -- 回合开始：获得(层/20)层[攻击等级提升](≤5)与[迅捷](≤3)，均为本回合关键词Buff，不累积
         -- (数值放强度字段、turn=0；施加[迅捷]后须 refreshspeed 才即时改速度，与原版/Vespa一致)
-        local half = math.floor(w / 2)
-        local lvl  = clamp(half, 0, 5)
-        local agi  = clamp(half, 0, 3)
+        local stacks = math.floor(w / 20)
+        local lvl  = clamp(stacks, 0, 5)
+        local agi  = clamp(stacks, 0, 3)
         if lvl > 0 then buff(SELF, ATL, lvl, 0, 0) end
         if agi > 0 then buff(SELF, AGI, agi, 0, 0); refreshspeed(SELF) end
         -- 物理三抗封顶到×0.5(耐性)已并入 [Wichization-NikaidouHiro] buff 本体
