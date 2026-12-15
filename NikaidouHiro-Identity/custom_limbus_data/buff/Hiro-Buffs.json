@@ -13,6 +13,9 @@
         {
           "ability": "AtkDamageMultiplierByStack",
           "value": 0.005
+        },
+        {
+          "ability": "ActivateBuffEffectSkin"
         }
       ],
       "categoryKeywordList": [],
@@ -29,6 +32,9 @@
         {
           "ability": "LoseStackOnRoundEnd",
           "value": 1
+        },
+        {
+          "ability": "ActivateBuffEffectCenter"
         }
       ],
       "categoryKeywordList": [],
@@ -53,6 +59,9 @@
         {
           "ability": "OverwriteAtkResistResultIfHigher",
           "value": 0.5
+        },
+        {
+          "ability": "ActivateBuffEffectBack"
         }
       ],
       "categoryKeywordList": [],
@@ -120,6 +129,24 @@
       "destroyableOnRetreat": false,
       "destroyableOnDie": false,
       "list": [],
+      "categoryKeywordList": []
+    },
+    {
+      "id": "HiroEntangle",
+      "iconId": "SojiRyoshuEntangle",
+      "buffClass": "NonvolatileBuff",
+      "buffType": "Positive",
+      "maxStack": 12,
+      "canBeDespelled": false,
+      "destroyableOnZero": false,
+      "destroyableOnRetreat": false,
+      "destroyableOnDie": false,
+      "canBeDuplicated": false,
+      "list": [
+        {
+          "ability": "Modular/TIMING:OverwriteMPDMG/VALUE_1:getdata(Self,3031)/CONTINUEIF(VALUE_1=1)/VALUE_0:bufkeywordtoint(Sinking)/IF(VALUE_7=VALUE_0):VALUE_9:0"
+        }
+      ],
       "categoryKeywordList": []
     }
   ]

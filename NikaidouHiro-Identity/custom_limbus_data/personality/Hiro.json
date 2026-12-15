@@ -25,15 +25,15 @@
       ],
       "rank": 3,
       "hp": {
-        "defaultStat": 40,
-        "incrementByLevel": 1.4
+        "defaultStat": 50,
+        "incrementByLevel": 2.0
       },
       "defCorrection": -2,
       "minSpeedList": [
-        4,
-        4,
-        4,
-        4
+        3,
+        3,
+        3,
+        3
       ],
       "maxSpeedList": [
         6,
@@ -72,8 +72,7 @@
       },
       "breakSection": {
         "sectionList": [
-          80,
-          50,
+          55,
           20
         ]
       },

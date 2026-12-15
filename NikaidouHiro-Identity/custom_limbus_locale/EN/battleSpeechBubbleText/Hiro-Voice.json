@@ -1,0 +1,72 @@
+{
+  "HiroPlayVoiceNormalS1": {
+    "id": "HiroPlayVoiceNormalS1",
+    "desc": "",
+    "dlg": "才不是那样！"
+  },
+  "HiroPlayVoiceNormalS2": {
+    "id": "HiroPlayVoiceNormalS2",
+    "desc": "",
+    "dlg": "这不正确"
+  },
+  "HiroPlayVoiceNormalS3": {
+    "id": "HiroPlayVoiceNormalS3",
+    "desc": "",
+    "dlg": "<color=#FF0000>去死！去死！去死！</color>"
+  },
+  "HiroPlayVoiceNormalS3Coin1": {
+    "id": "HiroPlayVoiceNormalS3Coin1",
+    "desc": "",
+    "dlg": "<color=#FF0000>去死！</color>"
+  },
+  "HiroPlayVoiceNormalS3Coin2": {
+    "id": "HiroPlayVoiceNormalS3Coin2",
+    "desc": "",
+    "dlg": "<color=#FF0000>去死！</color>"
+  },
+  "HiroPlayVoiceNormalS3Coin3": {
+    "id": "HiroPlayVoiceNormalS3Coin3",
+    "desc": "",
+    "dlg": "<color=#FF0000>去死！</color>"
+  },
+  "HiroPlayVoiceWitchS1": {
+    "id": "HiroPlayVoiceWitchS1",
+    "desc": "",
+    "dlg": "不对"
+  },
+  "HiroPlayVoiceWitchS2": {
+    "id": "HiroPlayVoiceWitchS2",
+    "desc": "",
+    "dlg": "我有异议！"
+  },
+  "HiroPlayVoiceWitchS3": {
+    "id": "HiroPlayVoiceWitchS3",
+    "desc": "",
+    "dlg": "由我来解放你"
+  },
+  "HiroPlayVoiceDeliverance": {
+    "id": "HiroPlayVoiceDeliverance",
+    "desc": "",
+    "dlg": "就由我来……拯救你们"
+  },
+  "HiroPlayVoiceReposeRitual": {
+    "id": "HiroPlayVoiceReposeRitual",
+    "desc": "",
+    "dlg": "这是为了我们这些新的牺牲者\n而举行的魔女审判！"
+  },
+  "HiroPlayVoiceFirstWitch": {
+    "id": "HiroPlayVoiceFirstWitch",
+    "desc": "",
+    "dlg": "我是个怪物……\n恐怕再也回不去了"
+  },
+  "HiroPlayVoiceStagger": {
+    "id": "HiroPlayVoiceStagger",
+    "desc": "",
+    "dlg": "下一次……"
+  },
+  "HiroPlayVoiceDeath": {
+    "id": "HiroPlayVoiceDeath",
+    "desc": "",
+    "dlg": "「艾玛……」\n「不只我一个哦」"
+  }
+}

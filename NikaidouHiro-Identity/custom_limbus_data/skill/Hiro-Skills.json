@@ -35,16 +35,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit2",
-              "buffData": {
-                "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
-                "turn": 0,
-                "value": 1
-              }
             }
           ],
           "coinList": [
@@ -57,13 +47,13 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 0,
-                    "turn": 2,
+                    "stack": 2,
+                    "turn": 0,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_s1_c1_reb"
                 }
               ]
             },
@@ -76,10 +66,16 @@
                   "buffData": {
                     "buffKeyword": "Combustion",
                     "target": "Target",
-                    "stack": 0,
-                    "turn": 2,
+                    "stack": 2,
+                    "turn": 0,
                     "activeRound": 0
                   }
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_s1_c2_reb"
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -122,16 +118,6 @@
             },
             {
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
-            },
-            {
-              "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit3",
-              "buffData": {
-                "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
-                "turn": 0,
-                "value": 1
-              }
             }
           ],
           "coinList": [
@@ -144,21 +130,24 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
-                    "turn": 0,
+                    "stack": 2,
+                    "turn": 1,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
+                }
+              ]
+            },
+            {
+              "operatorType": "ADD",
+              "scale": 4,
+              "abilityScriptList": [
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Combustion",
                     "target": "Target",
-                    "stack": 1,
-                    "turn": 0,
+                    "stack": 2,
+                    "turn": 1,
                     "activeRound": 0
                   }
                 }
@@ -173,55 +162,26 @@
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
                 },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Combustion",
                     "target": "Target",
-                    "stack": 1,
-                    "turn": 0,
-                    "activeRound": 0
-                  }
-                }
-              ]
-            },
-            {
-              "operatorType": "ADD",
-              "scale": 4,
-              "abilityScriptList": [
-                {
-                  "scriptName": "GiveBuffOnSucceedAttack",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 1,
+                    "stack": 2,
                     "turn": 0,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiropridebonus()"
                 },
                 {
-                  "scriptName": "GiveBuffOnSucceedAttack",
-                  "buffData": {
-                    "buffKeyword": "Combustion",
-                    "target": "Target",
-                    "stack": 1,
-                    "turn": 0,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_pride_bonus"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -254,6 +214,9 @@
               "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
             },
             {
+              "scriptName": "Modular/TIMING:StartVisualSkillUse/hirocoinvoice(reset)"
+            },
+            {
               "scriptName": "CanChangeTargetIgnoreSpeed"
             },
             {
@@ -263,20 +226,10 @@
               "scriptName": "Modular/TIMING:WhenUse/LUA:nikaidou_hiro/LUAMAIN:hiro_power"
             },
             {
-              "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
-            },
-            {
               "scriptName": "Modular/TIMING:EndSkill/LUA:nikaidou_hiro/LUAMAIN:hiro_skill3_after"
             },
             {
-              "scriptName": "SkillPowerAdderOnUseViaBuffCheckDevideByStackWithLimit4",
-              "buffData": {
-                "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
-                "turn": 0,
-                "value": 1
-              }
+              "scriptName": "Modular/TIMING:StartVisualGiveDamage/hirocoinvoice(coin)"
             }
           ],
           "coinList": [
@@ -291,23 +244,14 @@
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
-                },
-                {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 2,
-                    "turn": 1,
+                    "stack": 3,
+                    "turn": 2,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
                 }
               ],
               "actionIndex": 3
@@ -321,17 +265,14 @@
                   "buffData": {
                     "turn": 3
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
                 },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Combustion",
                     "target": "Target",
-                    "stack": 2,
-                    "turn": 1,
+                    "stack": 3,
+                    "turn": 2,
                     "activeRound": 0
                   }
                 }
@@ -347,9 +288,6 @@
                   "buffData": {
                     "turn": 3
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
                 },
                 {
                   "scriptName": "ForceToActivateBuffOSA",
@@ -360,6 +298,22 @@
                     "turn": 1,
                     "activeRound": 0
                   }
+                },
+                {
+                  "scriptName": "ForceToActivateBuffOSA",
+                  "buffData": {
+                    "buffKeyword": "Laceration",
+                    "target": "Target",
+                    "stack": 0,
+                    "turn": 1,
+                    "activeRound": 0
+                  }
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_s3_c3_reb"
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ],
               "actionIndex": 3
@@ -375,7 +329,7 @@
         {
           "skillTargetType": "FRONT",
           "iconID": 10497011,
-          "canTeamKill": false,
+          "canTeamKill": true,
           "canDuel": true,
           "canChangeTarget": true,
           "attributeType": "SCARLET",
@@ -387,7 +341,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 10,
-          "skillLevelCorrection": 4,
+          "skillLevelCorrection": 3,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
@@ -405,13 +359,13 @@
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit3",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 15,
+                "stack": 30,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             }
           ],
@@ -429,12 +383,6 @@
                     "turn": 2,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -453,32 +401,17 @@
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroallyexecute()"
                 }
               ]
             }
           ]
         }
-      ]
+      ],
+      "isSupportSkill": true
     },
     {
       "id": 10497031,
@@ -500,7 +433,7 @@
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 10,
-          "skillLevelCorrection": 4,
+          "skillLevelCorrection": 3,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
@@ -518,13 +451,13 @@
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit3",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 15,
+                "stack": 30,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             },
             {
@@ -545,12 +478,6 @@
                     "turn": 2,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -567,28 +494,6 @@
                     "turn": 0,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
                 }
               ]
             }
@@ -633,13 +538,13 @@
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit3",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 15,
+                "stack": 30,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             }
           ],
@@ -654,15 +559,9 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 2,
-                    "turn": 0,
+                    "turn": 1,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -676,15 +575,9 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 2,
-                    "turn": 0,
+                    "turn": 1,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -693,23 +586,10 @@
               "scale": 4,
               "abilityScriptList": [
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_pride_bonus"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiropridebonus()"
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -755,13 +635,13 @@
               "scriptName": "Modular/TIMING:WinDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit3",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 15,
+                "stack": 30,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             },
             {
@@ -779,15 +659,9 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 2,
-                    "turn": 0,
+                    "turn": 1,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -801,15 +675,9 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 2,
-                    "turn": 0,
+                    "turn": 1,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -818,23 +686,10 @@
               "scale": 4,
               "abilityScriptList": [
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_pride_bonus"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiropridebonus()"
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -879,70 +734,54 @@
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit8",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit4",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
+                "stack": 25,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             }
           ],
           "coinList": [
             {
               "operatorType": "SUB",
-              "grade": 2,
-              "color": "GREY",
               "scale": 6,
               "actionIndex": 1,
               "abilityScriptList": [
-                {
-                  "scriptName": "SuperCoin"
-                },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 2,
+                    "turn": 3,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
             {
               "operatorType": "SUB",
-              "grade": 2,
-              "color": "GREY",
               "scale": 6,
               "actionIndex": 2,
               "abilityScriptList": [
-                {
-                  "scriptName": "SuperCoin"
-                },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 2,
+                    "stack": 3,
                     "turn": 0,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -963,28 +802,14 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
+                    "turn": 1
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
                 },
                 {
                   "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -1030,13 +855,13 @@
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit8",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit4",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
+                "stack": 25,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             },
             {
@@ -1046,57 +871,41 @@
           "coinList": [
             {
               "operatorType": "SUB",
-              "grade": 2,
-              "color": "GREY",
               "scale": 6,
               "actionIndex": 1,
               "abilityScriptList": [
-                {
-                  "scriptName": "SuperCoin"
-                },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 2,
+                    "turn": 3,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
             {
               "operatorType": "SUB",
-              "grade": 2,
-              "color": "GREY",
               "scale": 6,
               "actionIndex": 2,
               "abilityScriptList": [
-                {
-                  "scriptName": "SuperCoin"
-                },
                 {
                   "scriptName": "GiveBuffOnSucceedAttack",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
-                    "stack": 2,
+                    "stack": 3,
                     "turn": 0,
                     "activeRound": 0
                   }
                 },
                 {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_1"
                 }
               ]
             },
@@ -1117,28 +926,14 @@
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
+                    "turn": 1
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_before"
-                },
-                {
-                  "scriptName": "ForceToActivateBuffOSA",
-                  "buffData": {
-                    "buffKeyword": "Laceration",
-                    "target": "Target",
-                    "stack": 0,
-                    "turn": 1,
-                    "activeRound": 0
-                  }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_rs_bleed_gate_after"
                 },
                 {
                   "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_gain_factor_2"
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroritualsword()"
                 }
               ]
             }
@@ -1153,7 +948,7 @@
         {
           "skillTargetType": "FRONT",
           "iconID": 10497021,
-          "canTeamKill": false,
+          "canTeamKill": true,
           "canDuel": true,
           "canChangeTarget": true,
           "attributeType": "CRIMSON",
@@ -1183,17 +978,17 @@
               "scriptName": "Modular/TIMING:OnVisualUse/LUA:nikaidou_hiro/LUAMAIN:hiro_voice_skill"
             },
             {
-              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit10",
+              "scriptName": "SkillPowerResultAdderViaBuffCheckDevideByStackWithLimit5",
               "buffData": {
                 "buffKeyword": "WitchFactor",
-                "buffOwner": "Self",
-                "stack": 10,
+                "stack": 20,
                 "turn": 0,
-                "value": 1
+                "value": 1,
+                "buffOwner": "Self"
               }
             },
             {
-              "scriptName": "Modular/TIMING:EndSkill/LUA:nikaidou_hiro/LUAMAIN:hiro_deliv_after"
+              "scriptName": "Modular/TIMING:DefeatDuel/base(-10)"
             }
           ],
           "coinList": [
@@ -1216,12 +1011,6 @@
                     "turn": 2,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
                 }
               ]
             },
@@ -1244,12 +1033,6 @@
                     "turn": 2,
                     "activeRound": 0
                   }
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_potency"
-                },
-                {
-                  "scriptName": "Modular/TIMING:OnSucceedAttack/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_bleed_stack"
                 }
               ]
             },
@@ -1265,21 +1048,23 @@
                   "scriptName": "SuperCoin"
                 },
                 {
-                  "scriptName": "ForceToActivateBuffOSAValueTimes",
-                  "value": 3,
+                  "scriptName": "ForceToActivateBuffOSA",
                   "buffData": {
                     "buffKeyword": "Laceration",
                     "target": "Target",
                     "stack": 0,
-                    "turn": 1,
-                    "limit": 99
+                    "turn": 1
                   }
+                },
+                {
+                  "scriptName": "Modular/TIMING:OnSucceedAttack/hiroallyexecute()"
                 }
               ]
             }
           ]
         }
-      ]
+      ],
+      "isSupportSkill": true
     },
     {
       "id": 10497022,
@@ -1379,7 +1164,7 @@
           "parryingCloseType": "NEAR",
           "targetNum": 1,
           "range": 6.5,
-          "defaultValue": 5,
+          "defaultValue": 6,
           "skillLevelCorrection": -2,
           "abilityScriptList": [
             {
@@ -1390,6 +1175,9 @@
             },
             {
               "scriptName": "Modular/TIMING:StartBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_rebuttal_guard"
+            },
+            {
+              "scriptName": "Modular/TIMING:StartBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_guard_self_buff"
             }
           ],
           "coinList": [
@@ -1408,7 +1196,7 @@
         {
           "skillTargetType": "FRONT",
           "iconID": 10497014,
-          "canTeamKill": false,
+          "canTeamKill": true,
           "canDuel": false,
           "canChangeTarget": true,
           "attributeType": "SCARLET",
@@ -1419,8 +1207,8 @@
           "parryingCloseType": "NEAR",
           "targetNum": 1,
           "range": 6.5,
-          "defaultValue": 16,
-          "skillLevelCorrection": -2,
+          "defaultValue": 14,
+          "skillLevelCorrection": 1,
           "abilityScriptList": [
             {
               "scriptName": "Modular/TIMING:StartVisualSkillUse/hiroaudio()"
@@ -1438,17 +1226,18 @@
               "scriptName": "Modular/TIMING:OnSucceedEvade/LUA:nikaidou_hiro/LUAMAIN:hiro_evade"
             },
             {
-              "scriptName": "Modular/TIMING:EndBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_def_witch_endround"
+              "scriptName": "Modular/TIMING:StartBattle/LUA:nikaidou_hiro/LUAMAIN:hiro_def_witch_ally_start"
             }
           ],
           "coinList": [
             {
               "operatorType": "SUB",
-              "scale": 6
+              "scale": 8
             }
           ]
         }
-      ]
+      ],
+      "isSupportSkill": true
     }
   ]
 }

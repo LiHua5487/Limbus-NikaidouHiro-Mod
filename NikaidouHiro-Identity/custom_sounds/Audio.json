@@ -22,6 +22,27 @@
       "soundType": "Voice"
     },
     {
+      "name": "HiroPlayVoiceNormalS3Coin1",
+      "file": "SFX/Hiro/NormalS3Coin1.wav",
+      "stream": false,
+      "volume": 1.0,
+      "soundType": "Voice"
+    },
+    {
+      "name": "HiroPlayVoiceNormalS3Coin2",
+      "file": "SFX/Hiro/NormalS3Coin2.wav",
+      "stream": false,
+      "volume": 1.0,
+      "soundType": "Voice"
+    },
+    {
+      "name": "HiroPlayVoiceNormalS3Coin3",
+      "file": "SFX/Hiro/NormalS3Coin3.wav",
+      "stream": false,
+      "volume": 1.0,
+      "soundType": "Voice"
+    },
+    {
       "name": "HiroPlayVoiceWitchS1",
       "file": "SFX/Hiro/WitchS1.wav",
       "stream": false,
