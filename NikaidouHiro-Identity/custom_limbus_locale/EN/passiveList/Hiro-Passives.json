@@ -3,7 +3,7 @@
     "a": 0,
     "id": "97501001",
     "name": "大魔女的诅咒",
-    "desc": "当满足以下任一条件时，获得[WitchFactor]\n- 命中时，获得2层\n- 每失去5点体力，获得1层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- [Rewind]或[RewindWitch]因触发致命伤害保护而减少层数时，每减少1层，获得30层\n\n回合开始时，当满足以下任一条件时，获得[Wichization-NikaidouHiro]（每场战斗最多1次）\n- 理智值不高于-20点\n- [WitchFactor]层数达到50层\n\n当自身首次进入[Wichization-NikaidouHiro]状态\n- 若理智值高于-20点，则将理智值设为-20点（不会因为此效果获得[WitchFactor]）\n- 清除所有混乱条\n- 将自身的[Rewind]转化为[RewindWitch]\n- 获得[RitualSword]\n\n[Wichization-NikaidouHiro]状态下，使用减算硬币技能作为基础技能，否则使用加算硬币技能作为基础技能\n自身同时视为[PersonalityCombustion]与[PersonalityLaceration]",
+    "desc": "当满足以下任一条件时，获得[WitchFactor]\n- 命中时，获得2层\n- 每失去5点体力，获得1层\n- 自身理智值降低时，每降低1点理智值，获得1层\n- [Rewind]或[RewindWitch]因触发致命伤害保护而减少层数时，每减少1层，获得30层\n\n回合开始时，若满足以下任一条件，获得[Wichization-NikaidouHiro]（每场战斗最多1次）\n- 理智值不高于-20点\n- [WitchFactor]层数达到50层\n\n当自身首次进入[Wichization-NikaidouHiro]状态\n- 若理智值高于-20点，则将理智值设为-20点（不会因为此效果获得[WitchFactor]）\n- 清除所有混乱条\n- 将自身的[Rewind]转化为[RewindWitch]\n- 获得[RitualSword]\n\n[Wichization-NikaidouHiro]状态下，使用减算硬币技能作为基础技能，否则使用加算硬币技能作为基础技能\n自身同时视为[PersonalityCombustion]与[PersonalityLaceration]",
     "summary": ""
   },
   "97501002": {
