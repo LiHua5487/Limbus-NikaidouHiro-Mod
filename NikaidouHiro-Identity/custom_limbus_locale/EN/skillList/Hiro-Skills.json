@@ -76,7 +76,7 @@
       {
         "level": 1,
         "name": "去死！去死！去死！",
-        "desc": "[WhenUse]获得5层[WitchFactor]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能硬币威力+1(最多+2)\n[WhenUse]若目标带有[Rebuttal]，则将本技能的最后一枚硬币转化为[SuperCoin]，且伤害量+(目标的[Rebuttal]层数×8)%(最多+40%)\n[EndSkill]自身失去10点理智值",
+        "desc": "[WhenUse]获得5层[WitchFactor]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能硬币威力+1(最多+2)\n[WhenUse]若目标带有[Rebuttal]，则使本技能所有硬币变为[SuperCoin]，且伤害量+(目标的[Rebuttal]层数×8)%(最多+40%)\n[EndSkill]自身失去10点理智值",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -139,7 +139,7 @@
       {
         "level": 1,
         "name": "清除错误",
-        "desc": "[SupportAlly]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(3+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多6点）\n[WhenUse]若本技能指定了友方“魔女”单位，则使本技能最后一枚硬币命中时，额外造成目标体力上限150%的固定伤害\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
+        "desc": "[SupportAlly]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(3+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多6点）\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -154,7 +154,7 @@
           {
             "coindescs": [
               {
-                "desc": "[OnSucceedAttack]施加2级[Laceration]强度",
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]若目标为友方单位，则额外造成目标体力上限150%的固定伤害",
                 "summary": ""
               }
             ]
@@ -170,7 +170,7 @@
       {
         "level": 1,
         "name": "你错了，我不是邪恶",
-        "desc": "若[Wichization-NikaidouHiro]层数达到100层，则本技能获得[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(4+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多8点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×6)%(最多+30%)\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
+        "desc": "若[Witchization-NikaidouHiro]层数达到100层，则本技能获得[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(4+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多8点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×6)%(最多+30%)\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -209,7 +209,7 @@
       {
         "level": 1,
         "name": "那就由我来杀死魔女",
-        "desc": "若[Wichization-NikaidouHiro]层数达到100层，则本技能获得[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+3)\n[WhenUse]自身的[WitchFactor]层数每有25层，使本技能最终威力+1(最多+4)\n[WhenUse]自身失去(5+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多10点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×8)%(最多+40%)",
+        "desc": "若[Witchization-NikaidouHiro]层数达到100层，则本技能获得[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+3)\n[WhenUse]自身的[WitchFactor]层数每有25层，使本技能最终威力+1(最多+4)\n[WhenUse]自身失去(5+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多10点）\n[WhenUse]若目标带有[Rebuttal]，则使本技能所有硬币变为[SuperCoin]，且伤害量+(目标的[Rebuttal]层数×8)%(最多+40%)",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -249,7 +249,7 @@
         "level": 1,
         "name": "由我来拯救你们",
         "flavor": "趁着我还能维持理智……我必须让她们每个人都堕为魔女。",
-        "desc": "[SupportAlly]\n[StartBattle]若自身理智值低于-20点，则恢复10点理智值\n[StartBattle]若指定敌方单位，则对目标施加3层[Rebuttal]（每回合最多1次）\n[StartBattle]若指定友方单位，则在回合结束时，使其理智值降低至-45点（每回合最多2次）\n[WhenUse]自身每有25层[Wichization-NikaidouHiro]，使本技能基础威力+1(最多+4)",
+        "desc": "[SupportAlly]\n[StartBattle]若自身理智值低于-20点，则恢复10点理智值\n[StartBattle]若指定敌方单位，则对目标施加3层[Rebuttal]（每回合最多1次）\n[StartBattle]若指定友方单位，则在回合结束时，使其理智值降低至-45点（每回合最多2次）\n[WhenUse]自身每有25层[Witchization-NikaidouHiro]，使本技能基础威力+1(最多+4)",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -273,7 +273,7 @@
         "level": 1,
         "name": "这只是为了让你们得到解脱",
         "flavor": "一旦安息仪式失败……唯独这一点，是我无法容忍的……好痛苦，好想解脱……",
-        "desc": "[SupportAlly]\n本技能的次要目标指向与主要目标同方的单位\n[WhenUse]使自身获得10层[Wichization-NikaidouHiro]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+4)\n[WhenUse]自身的[WitchFactor]层数每有20层，使本技能最终威力+1(最多+5)\n[WhenUse]若本技能指定了友方“魔女”单位，则使本技能最后一枚硬币命中时，额外造成目标体力上限150%的固定伤害\n[DefeatDuel]使本技能基础威力-10",
+        "desc": "[SupportAlly]\n本技能的次要目标指向与主要目标同方的单位\n[WhenUse]使自身获得10层[Witchization-NikaidouHiro]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+4)\n[WhenUse]自身的[WitchFactor]层数每有20层，使本技能最终威力+1(最多+5)\n[DefeatDuel]使本技能基础威力-10",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -296,7 +296,7 @@
           {
             "coindescs": [
               {
-                "desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，并使其[Laceration]层数减少1层",
+                "desc": "[SuperCoin]\n[OnSucceedAttack]触发目标1次[Laceration]，并使其[Laceration]层数减少1层\n[OnSucceedAttack]若目标为友方单位，则额外造成目标体力上限150%的固定伤害",
                 "summary": ""
               }
             ]
@@ -313,7 +313,7 @@
         "level": 1,
         "name": "魔女安息仪式",
         "flavor": "“十三位魔女需朝着仪礼剑凝聚强烈意念，如此一来……”",
-        "desc": "本技能不会触发守备技能\n本技能无法因外部效果而重复使用\n[WhenUse]消耗[RitualSword]，使本技能伤害+100%\n[WhenUse]消耗自身的所有[Repose]，每消耗1层[Repose]，使本技能基础威力+1(最多+13)\n[WhenUse]自身的[WitchFactor]层数每有10层，使本技能最终威力+1(最多+10)\n[WhenUse]自身失去(5+自身的[Wichization-NikaidouHiro]层数/5)点理智值（最多15点，不会使理智值低于-40点）\n[EndSkill]解除所有单位的[Wichization-NikaidouHiro]，自身无法再获得[Repose]\n[EndSkill]若自身理智值低于0点，则恢复至0点，根据此前相差的理智值，使自身额外恢复理智值（每相差1点，额外恢复1点理智值）",
+        "desc": "本技能不会触发守备技能\n本技能无法因外部效果而重复使用\n[WhenUse]消耗[RitualSword]，使本技能伤害+100%\n[WhenUse]消耗自身的所有[Repose]，每消耗1层[Repose]，使本技能基础威力+1(最多+13)\n[WhenUse]自身的[WitchFactor]层数每有10层，使本技能最终威力+1(最多+10)\n[WhenUse]自身失去(5+自身的[Witchization-NikaidouHiro]层数/5)点理智值（最多15点，不会使理智值低于-40点）\n[EndSkill]解除所有单位的魔女化状态，自身无法再获得[Repose]",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -336,7 +336,7 @@
       {
         "level": 1,
         "name": "清除错误",
-        "desc": "[SupportAlly]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(3+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多6点）\n[WhenUse]若本技能指定了友方“魔女”单位，则使本技能最后一枚硬币命中时，额外造成目标体力上限150%的固定伤害\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
+        "desc": "[SupportAlly]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(3+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多6点）\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -351,7 +351,7 @@
           {
             "coindescs": [
               {
-                "desc": "[OnSucceedAttack]施加2级[Laceration]强度",
+                "desc": "[OnSucceedAttack]施加2级[Laceration]强度\n[OnSucceedAttack]若目标为友方单位，则额外造成目标体力上限150%的固定伤害",
                 "summary": ""
               }
             ]
@@ -367,7 +367,7 @@
       {
         "level": 1,
         "name": "你错了，我不是邪恶",
-        "desc": "[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(4+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多8点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×6)%(最多+30%)\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
+        "desc": "[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+2)\n[WhenUse]自身的[WitchFactor]层数每有30层，使本技能最终威力+1(最多+3)\n[WhenUse]自身失去(4+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多8点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×6)%(最多+30%)\n[WinDuel]对目标施加1层[Rebuttal]（自身所有基础攻击技能每回合最多1次）",
         "rawDesc": "",
         "abName": "",
         "coinlist": [
@@ -406,7 +406,7 @@
       {
         "level": 1,
         "name": "那就由我来杀死魔女",
-        "desc": "[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+3)\n[WhenUse]自身的[WitchFactor]层数每有25层，使本技能最终威力+1(最多+4)\n[WhenUse]自身失去(5+自身的[Wichization-NikaidouHiro]层数/15)点理智值（最多10点）\n[WhenUse]若目标带有[Rebuttal]，使本技能伤害+(目标的[Rebuttal]层数×8)%(最多+40%)",
+        "desc": "[CantIdentify]\n[WhenUse]目标的[Combustion]与[Laceration]强度之和每有6级，使本技能基础威力+1(最多+3)\n[WhenUse]自身的[WitchFactor]层数每有25层，使本技能最终威力+1(最多+4)\n[WhenUse]自身失去(5+自身的[Witchization-NikaidouHiro]层数/15)点理智值（最多10点）\n[WhenUse]若目标带有[Rebuttal]，则使本技能所有硬币变为[SuperCoin]，且伤害量+(目标的[Rebuttal]层数×8)%(最多+40%)",
         "rawDesc": "",
         "abName": "",
         "coinlist": [

@@ -43,8 +43,8 @@
       "destroyableOnDie": true
     },
     {
-      "id": "Wichization-NikaidouHiro",
-      "iconId": "Wichization-NikaidouHiro",
+      "id": "Witchization-NikaidouHiro",
+      "iconId": "Witchization-NikaidouHiro",
       "buffClass": "NonvolatileBuff",
       "buffType": "Neutral",
       "maxStack": 100,
@@ -120,20 +120,8 @@
       "canBeDuplicated": false
     },
     {
-      "id": "ReposeMark",
-      "iconId": "ReposeMark",
-      "buffClass": "NonvolatileBuff",
-      "buffType": "Neutral",
-      "maxStack": 50,
-      "canBeDespelled": false,
-      "destroyableOnRetreat": false,
-      "destroyableOnDie": false,
-      "list": [],
-      "categoryKeywordList": []
-    },
-    {
       "id": "HiroEntangle",
-      "iconId": "SojiRyoshuEntangle",
+      "iconId": "HiroEntangle",
       "buffClass": "NonvolatileBuff",
       "buffType": "Positive",
       "maxStack": 12,

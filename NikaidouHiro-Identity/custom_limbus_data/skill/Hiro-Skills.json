@@ -205,6 +205,7 @@
           "skillMotion": "S2",
           "viewType": "ENCOUNTER",
           "parryingCloseType": "NEAR",
+          "specialDuelIndex": 0,
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 5,
@@ -710,9 +711,10 @@
           "attributeType": "CRIMSON",
           "atkType": "SLASH",
           "defType": "ATTACK",
-          "skillMotion": "S3",
+          "skillMotion": "S5",
           "viewType": "ENCOUNTER",
           "parryingCloseType": "NEAR",
+          "specialDuelIndex": 0,
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 18,
@@ -831,9 +833,10 @@
           "attributeType": "CRIMSON",
           "atkType": "SLASH",
           "defType": "ATTACK",
-          "skillMotion": "S3",
+          "skillMotion": "S5",
           "viewType": "ENCOUNTER",
           "parryingCloseType": "NEAR",
+          "specialDuelIndex": 0,
           "targetNum": 1,
           "range": 6.5,
           "defaultValue": 18,
@@ -954,9 +957,10 @@
           "attributeType": "CRIMSON",
           "atkType": "SLASH",
           "defType": "ATTACK",
-          "skillMotion": "S3",
+          "skillMotion": "S5",
           "viewType": "ENCOUNTER",
           "parryingCloseType": "NEAR",
+          "specialDuelIndex": 0,
           "targetNum": 3,
           "range": 6.5,
           "defaultValue": 20,
@@ -1098,9 +1102,6 @@
             },
             {
               "scriptName": "IgnoreDefenseSkill"
-            },
-            {
-              "scriptName": "Modular/TIMING:StartDuel/LUA:nikaidou_hiro/LUAMAIN:hiro_ritual_keep_form"
             },
             {
               "scriptName": "Modular/TIMING:BeforeUse/LUA:nikaidou_hiro/LUAMAIN:hiro_before_use"

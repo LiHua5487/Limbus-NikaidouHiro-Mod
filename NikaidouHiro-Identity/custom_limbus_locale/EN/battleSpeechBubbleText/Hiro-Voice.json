@@ -2,12 +2,12 @@
   "HiroPlayVoiceNormalS1": {
     "id": "HiroPlayVoiceNormalS1",
     "desc": "",
-    "dlg": "才不是那样！"
+    "dlg": "那是不对的"
   },
   "HiroPlayVoiceNormalS2": {
     "id": "HiroPlayVoiceNormalS2",
     "desc": "",
-    "dlg": "这不正确"
+    "dlg": "不正确"
   },
   "HiroPlayVoiceNormalS3": {
     "id": "HiroPlayVoiceNormalS3",
@@ -42,17 +42,17 @@
   "HiroPlayVoiceWitchS3": {
     "id": "HiroPlayVoiceWitchS3",
     "desc": "",
-    "dlg": "由我来解放你"
+    "dlg": "由我来解放"
   },
   "HiroPlayVoiceDeliverance": {
     "id": "HiroPlayVoiceDeliverance",
     "desc": "",
-    "dlg": "就由我来……拯救你们"
+    "dlg": "由我来……拯救你们"
   },
   "HiroPlayVoiceReposeRitual": {
     "id": "HiroPlayVoiceReposeRitual",
     "desc": "",
-    "dlg": "这是为了我们这些新的牺牲者\n而举行的魔女审判！"
+    "dlg": "这是为了我们这些牺牲者……\n而举行的魔女审判！"
   },
   "HiroPlayVoiceFirstWitch": {
     "id": "HiroPlayVoiceFirstWitch",
@@ -67,6 +67,6 @@
   "HiroPlayVoiceDeath": {
     "id": "HiroPlayVoiceDeath",
     "desc": "",
-    "dlg": "「艾玛……」\n「不只我一个哦」"
+    "dlg": "「艾玛……」\n「不止我一个人哦」"
   }
 }
