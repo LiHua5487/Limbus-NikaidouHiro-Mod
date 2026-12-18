@@ -2,101 +2,115 @@
   "sounds": [
     {
       "name": "HiroPlayVoiceNormalS1",
-      "file": "SFX/Hiro/NormalS1.wav",
+      "file": "SFX/Hiro/NormalS1.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceNormalS2",
-      "file": "SFX/Hiro/NormalS2.wav",
+      "file": "SFX/Hiro/NormalS2.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceNormalS3",
-      "file": "SFX/Hiro/NormalS3.wav",
+      "file": "SFX/Hiro/NormalS3.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceNormalS3Coin1",
-      "file": "SFX/Hiro/NormalS3Coin1.wav",
+      "file": "SFX/Hiro/NormalS3Coin1.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceNormalS3Coin2",
-      "file": "SFX/Hiro/NormalS3Coin2.wav",
+      "file": "SFX/Hiro/NormalS3Coin2.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceNormalS3Coin3",
-      "file": "SFX/Hiro/NormalS3Coin3.wav",
+      "file": "SFX/Hiro/NormalS3Coin3.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceWitchS1",
-      "file": "SFX/Hiro/WitchS1.wav",
+      "file": "SFX/Hiro/WitchS1.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceWitchS2",
-      "file": "SFX/Hiro/WitchS2.wav",
+      "file": "SFX/Hiro/WitchS2.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceWitchS3",
-      "file": "SFX/Hiro/WitchS3.wav",
+      "file": "SFX/Hiro/WitchS3.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceDeliverance",
-      "file": "SFX/Hiro/Deliverance.wav",
+      "file": "SFX/Hiro/Deliverance.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceReposeRitual",
-      "file": "SFX/Hiro/ReposeRitual.wav",
+      "file": "SFX/Hiro/ReposeRitual.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceFirstWitch",
-      "file": "SFX/Hiro/FirstWitch.wav",
+      "file": "SFX/Hiro/FirstWitch.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceStagger",
-      "file": "SFX/Hiro/Stagger.wav",
+      "file": "SFX/Hiro/Stagger.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
     },
     {
       "name": "HiroPlayVoiceDeath",
-      "file": "SFX/Hiro/Death.wav",
+      "file": "SFX/Hiro/Death.ogg",
       "stream": false,
       "volume": 1.0,
       "soundType": "Voice"
+    },
+    {
+      "name": "HiroBgmRepose",
+      "file": "BGM/Hiro/Repose.ogg",
+      "stream": true,
+      "volume": 1.0,
+      "soundType": "Music"
+    },
+    {
+      "name": "HiroBgmExecution",
+      "file": "BGM/Hiro/Execution.ogg",
+      "stream": true,
+      "volume": 1.0,
+      "soundType": "Music"
     }
   ]
 }
